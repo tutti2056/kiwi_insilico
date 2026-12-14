@@ -1,0 +1,19 @@
+source	name_a	name_b	claim
+P6	P6:BAM3.5	P21:Acβ-AMY1	同じ遺伝子
+P6	P6:BAM3.3	P21:Acβ-AMY2	同じ遺伝子
+P6	P6:BAM3.3	P10:AdBAM3L	同じ遺伝子
+P6	P6:BAM3.4	P10:AdBAM3	同じ遺伝子
+P20	P20:AcBAM3.5	P10:AdBAM3L	同じID（Acc28966）
+P9	P9:AdBAM3L	P21:Acβ-AMY1	同じ遺伝子（P9 Table S1 と P21 本文がともに Achn141771）
+P10	P9:AdDOF3	P10:AdDof3	同じ遺伝子（P10 本文。P9 の Achn014701 = Acc23702 か。focus_genes の前提）
+P9	P9:AdBAM3L	P10:AdBAM3L	同じ名前（P9 の Achn141771 = P10 の Acc28966 か）
+P21	P5:AcNAC3	P21:AcNAC6	同じ番号 Achn289291（名前だけが違う）
+P21	P5:AcNAC4	P21:AcNAC5	同じ番号 Achn169421（名前だけが違う）
+P21	P3:AcNAC5	P21:AcNAC5	同じ名前（別の遺伝子か）
+P9	P9:AdNAC5	P21:AcNAC5	同じ名前（別の遺伝子か）
+P3	P3:AcNAC5	P17:AdNAC25	同じ番号 Acc17357
+P21	P5:AcPL2	P21:AcPL2	同じ GenBank HQ108112
+P14	P14:AdPL1	P21:AcPL2	どちらも HQ108112 とするが Achn 番号が違う（Achn039701 と Achn315151）
+P21	P5:Acβ-AMY1	P21:Acβ-AMY1	同じ EST FG525163
+P20	P20:AcBAM3.3	P6:BAM3.3	同じ名前（P20 の GenBank PQ932602 と P6 の Acc28117）
+P20	P20:AcBAM3.2	P6:BAM3.2	同じ名前（P20 本文の番号は誤記とみて Acc28118）

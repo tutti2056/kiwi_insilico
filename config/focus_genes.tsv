@@ -1,0 +1,48 @@
+gene_id	label	layer	pathway	source
+Acc28966	BAM3L/BAM3.5(Acc28966)	enzyme	sugar	P10,P17,P20
+Acc16695	BAM3(Acc16695)	enzyme	sugar	P10,P17
+Acc15874	BAM3.1(Acc15874)	enzyme	sugar	P10
+Acc12510	CTS1	TF	lowtemp	P20
+Acc09233	PUB11	ubiquitin	lowtemp	P20
+Acc23702	Dof3	TF	ethylene	P9
+Acc16580	VAL2	TF	ethylene	P10
+Acc29456	KAN2	TF	ethylene	P10
+Acc22104	bHLH137-like	TF	ethylene	P17
+Acc08682	EXPA1	enzyme	softening	P17
+Acc13940	PGC1	enzyme	softening	P17
+Acc09379	XTH14	enzyme	softening	P17
+Acc21700	NAC3	TF	ethylene	P16,P17
+Acc18803	MYB19	TF	ethylene	P16,P17
+Acc17357	NAC25	TF	ethylene	P17
+Acc20475	ZAT5	TF	ethylene	P14
+Acc29689	PL5	enzyme	softening	P14
+Acc10736	bGal5	enzyme	softening	P14
+Acc18073	PL1	enzyme	softening	P9,P14
+Acc04619	MAN1	enzyme	softening	P9,P14
+Acc27094	PME1	enzyme	softening	P9,P14
+Acc23330	GAL1	enzyme	softening	P14
+Acc06142	NAC083	TF	ethylene	P14
+Acc29824	MYBR4	TF	ethylene	P14
+Acc32482	EIL	TF	ethylene	P4
+Acc04179	ETR2	signal	ethylene	P4
+Acc05955	ACS6	ethylene_synthesis	ethylene	P4
+Acc08530	PAL1	other	ethylene	P4
+Acc03503	ERF41(CBF-like)	TF	lowtemp	P6
+Acc28015	ERF180(CBF-like)	TF	lowtemp	P6
+Acc15719	CBF1/ERF42	TF	lowtemp	P6
+Acc28118	BAM3.2(Acc28118)	enzyme	sugar	P6,P20
+Acc28117	BAM3.3(Acc28117)	enzyme	sugar	P6,P20
+Acc05562	CTS2(SIG5.1)	TF	lowtemp	P20 補足図15
+Acc23746	CTS3(bZIP1)	TF	lowtemp	P20 補足図15
+Acc12208	CTS4(bZIP1)	TF	lowtemp	P20 補足図15
+Acc04028	CTS5(DBB1)	TF	lowtemp	P20 補足図15
+Acc06345	CTS6(Dof1)	TF	lowtemp	P20 補足図15
+Acc21930	CTS7(Dof2)	TF	lowtemp	P20 補足図15
+Acc29872	CTS8(Dof3)	TF	lowtemp	P20 補足図15
+Acc02810	CTS9(ERF1)	TF	lowtemp	P20 補足図15
+Acc30992	CTS10(ERF2)	TF	lowtemp	P20 補足図15
+Acc29660	CTS11(MYB1)	TF	lowtemp	P20 補足図15
+Acc05338	CTS12(MYB2)	TF	lowtemp	P20 補足図15
+Acc33448	CTS13(NAC1)	TF	lowtemp	P20 補足図15
+Acc32998	CTS14(NAC2)	TF	lowtemp	P20 補足図15
+Acc08011	CTS15(NAC3)	TF	lowtemp	P20 補足図15

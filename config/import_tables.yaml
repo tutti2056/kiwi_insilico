@@ -1,0 +1,18 @@
+# 生データも全遺伝子の発現量の表も無く、論文の補足表に「差の検定の結果」（倍率と補正p値）しか無い研究を取り込む設定。
+# s0_rnaseq/06_import_tables.py が results/rnaseq/<dataset>/de_<contrast>.tsv（他の研究と同じ形）に直す。
+# ※ P20 は全遺伝子の発現量の表があるので、こちらではなく config/import_expression.yaml で取り込む。
+# ※ 有意な遺伝子（DEG）だけの表は、順位を使う検定（s1/13）には向かない。全遺伝子が載っているかを必ず確認する。
+#
+# 書き方の例（使うときは先頭の # を外す）：
+# tables:
+#   - dataset: P12tab              # 研究の名前（他と重ならないように）
+#     contrast: d11_vs_d1          # 比較名
+#     file: data_raw/P12/TableS2.xlsx
+#     sheet: 11vs1                 # xlsx のシート名
+#     id_col: GeneID               # 遺伝子IDの列名
+#     lfc_col: log2FoldChange      # log2 倍率の列名（log2 でなければ lfc_is_log2: false）
+#     padj_col: padj               # 補正p値の列名（無ければ空）
+#     id_type: red5                # red5（Acc…）/ hongyang_v1（Achn…）/ map（id_map の2列の表で Red5 に直す）
+#     cultivar: Jinyan
+#     axis: other                  # lowtemp / ethylene / roomtemp / other
+tables: []

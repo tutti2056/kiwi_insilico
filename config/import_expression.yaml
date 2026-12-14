@@ -1,0 +1,51 @@
+# 生データ（FASTQ）は無いが、論文の補足資料に「全遺伝子 × 全試料」の発現量の表がある研究を取り込む設定。
+# s0_rnaseq/07_import_expression.py が、生データのある研究と同じ形（results/rnaseq/<dataset>/）に直す。
+#
+# P20（Li et al. 2026 Plant Communications）の補足データ：
+#   mmc3.xlsx = Data Set S2（金棠3号）、mmc4.xlsx = Data Set S3（紅陽）。シート「Data」。
+#   列：Gene_ID（Red5 の Acc 番号）、Gene description、Harvest-1〜3、ETH-1〜3、CT-1〜3、RT-1〜3
+#   値は RSEM で計算した正規化済みの発現量（単位の記載なし。TPM か FPKM）。列の合計は金棠で 72万〜87万（TPM なら 100万になる
+#   ので FPKM の可能性が高い）、紅陽で約 96万（TPM に近い）。研究内の比較と順位しか使わないので結論には効かないが、
+#   min_tpm の閾値の意味が2品種で少し違う。数え上げ（counts）ではないので、
+#   log2(値+1) にして、limma の eBayes と同じ考え方の t 検定（common/rnaseq.py の moderated_t）で比べる。
+#   試料の条件は本文の方法の章（RNA sequencing and metabolome analysis）から：
+#     金棠：収穫時、エチレン処理の2日後、20°C 8日、5°C 8日（20°C と 5°C は 1-MCP 下）
+#     紅陽：収穫時、エチレン処理の2日後、20°C 15日、10°C 15日（同上）
+#
+# groups   : 列名の先頭（「-」の前）→ 群の条件
+# contrasts: [処理側, 対照側, 比較名, 軸]。軸は lowtemp（涼温 対 室温）/ lowtemp_vs_D0 / roomtemp / ethylene
+
+datasets:
+  P20_JT:
+    title: Li 2026 金棠3号（収穫時・エチレン・5°C 8日・20°C 8日）
+    cultivar: Jintang3
+    file: data_raw/P20/mmc3.xlsx
+    sheet: Data
+    id_col: Gene_ID
+    groups:
+      Harvest: {temp: 20, day: 0, treat: harvest, ethylene: none, mcp: none}
+      ETH:     {temp: 20, day: 2, treat: ethylene, ethylene: ethylene, mcp: none}
+      CT:      {temp: 5,  day: 8, treat: cool, ethylene: none, mcp: yes}
+      RT:      {temp: 20, day: 8, treat: room, ethylene: none, mcp: yes}
+    contrasts:
+      - [CT, RT, CT_vs_RT, lowtemp]
+      - [CT, Harvest, CT_vs_Harvest, lowtemp_vs_D0]
+      - [RT, Harvest, RT_vs_Harvest, roomtemp]
+      - [ETH, Harvest, ETH_vs_Harvest, ethylene]
+
+  P20_HY:
+    title: Li 2026 紅陽（収穫時・エチレン・10°C 15日・20°C 15日）
+    cultivar: Hongyang
+    file: data_raw/P20/mmc4.xlsx
+    sheet: Data
+    id_col: Gene_ID
+    groups:
+      Harvest: {temp: 20, day: 0, treat: harvest, ethylene: none, mcp: none}
+      ETH:     {temp: 20, day: 2, treat: ethylene, ethylene: ethylene, mcp: none}
+      CT:      {temp: 10, day: 15, treat: cool, ethylene: none, mcp: yes}
+      RT:      {temp: 20, day: 15, treat: room, ethylene: none, mcp: yes}
+    contrasts:
+      - [CT, RT, CT_vs_RT, lowtemp]
+      - [CT, Harvest, CT_vs_Harvest, lowtemp_vs_D0]
+      - [RT, Harvest, RT_vs_Harvest, roomtemp]
+      - [ETH, Harvest, ETH_vs_Harvest, ethylene]

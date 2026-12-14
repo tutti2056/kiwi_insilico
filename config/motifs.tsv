@@ -1,0 +1,9 @@
+name	regex	binds	note
+DRE_CRT	[AG]CCGAC	CBF/DREB型（AcCTS1 もこの型）	低温応答。P20で AcCTS1 が BAM3.3 プロモーターの DRE に結合
+GCC_box	AGCCGCC	ERF	エチレン応答
+ERE	ATTTCAAA	エチレン応答配列（EIN3系の下流）
+G_box	CACGTG	bHLH・bZIP	AdbHLH137-like の型
+ABRE	ACGTG[GT]C	bZIP（ABA応答）
+NACRS_core	CATGTG	NAC	NAC 結合配列の中核
+W_box	TTGAC[CT]	WRKY
+DOF	AAAG	Dof	短く非常に多いので、濃縮の検定には向かない

@@ -1,0 +1,14 @@
+dataset	group	fruit_study	fruit_cultivar	fruit_treatment	fruit_day
+P21	D0	P21	Sanuki Gold	LT5C_4w	0
+P21	Prop5d	P21	Sanuki Gold	Prop5d	5
+P21	LT5C_4w	P21	Sanuki Gold	LT5C_4w	28
+P21	RT20C_4w	P21	Sanuki Gold	RT20C_4w	28
+P12	D1	P12	Jinyan	自然追熟	1
+P20_JT	Harvest	P20	Jintang3	5C	0
+P20_JT	CT	P20	Jintang3	5C	8
+P20_JT	RT	P20	Jintang3	20C	8
+P20_JT	ETH	P20	Jintang3	ETH	2
+P20_HY	Harvest	P20	Hongyang	10C	0
+P20_HY	CT	P20	Hongyang	10C	15
+P20_HY	RT	P20	Hongyang	20C	15
+P20_HY	ETH	P20	Hongyang	ETH	2

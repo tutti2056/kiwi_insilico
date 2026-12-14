@@ -1,0 +1,44 @@
+# conda (mamba) 環境。作り方:
+#   mamba env create -f environment.yml
+#   conda activate kiwi
+# s1〜s5 と付録のモデルは python, numpy, scipy, pandas, matplotlib, pyyaml（xlsx を読むなら openpyxl）で動きます。
+# R は s0_rnaseq/05（DESeq2）と s1_signatures/12（CAMERA）で使います。
+name: kiwi
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pyyaml
+  - requests
+  - openpyxl       # 補足表（xlsx）の読み込み
+  - tabulate       # 表を Markdown で書く（s2/25 の to_markdown）
+  # s0_names：配列・系統樹、s3：転写因子のドメイン検索
+  - hmmer          # hmmsearch（BAMファミリーの検索）
+  - diamond        # 高速なタンパク質相同性検索（blastpの代わり）
+  - blast          # 小さな集合の検索や確認用
+  - mafft          # 多重整列
+  - trimal         # 整列のトリミング
+  - iqtree         # 系統樹。版は指定しない（3.x なら iqtree3、2.x なら iqtree2。03_search_and_tree.sh がどちらでも探す）
+  - seqkit         # 配列の抽出・整形
+  # s0_rnaseq：RNA-seq
+  - sra-tools      # prefetch・vdb-validate・fasterq-dump（FASTQ の取得。s0_rnaseq/03）
+  - pigz           # FASTQ の圧縮（複数スレッドの gzip）
+  - fastp          # トリミングと品質確認
+  - salmon         # 転写産物の定量
+  - multiqc
+  - bedtools       # プロモーター配列の切り出し
+  - samtools       # faidx
+  - r-base=4.3
+  - r-yaml
+  - r-data.table
+  - r-ggplot2
+  - bioconductor-deseq2
+  - bioconductor-tximport
+  - bioconductor-apeglm   # 倍率の縮小推定
+  - bioconductor-limma    # CAMERA（s1/12）
+  - bioconductor-edger    # 結論の確認用（05 の --edger）

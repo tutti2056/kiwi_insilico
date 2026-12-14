@@ -1,0 +1,50 @@
+# s2/25：エチレン処理直後（0〜24 時間）の発現表（論文の補足、差次的発現遺伝子だけ）
+lfc: 1.0      # 時刻 0 と比べた |log2 倍率| の下限
+p_max: 0.05   # Welch の t 検定（3反復）の p の上限
+consecutive: 2  # この数の時刻続けて同じ向きに有意なら「立ち上がり」（1 にすると最初に有意になった時刻。偶然の早い立ち上がりが出やすい）
+
+tables:
+  P10:
+    # Tong 2024（PBT 216:113058）ヘイワード、エチレン 100 µL/L。Table S1 = 糖化の酵素と転写因子の差次的発現遺伝子
+    # 列 FPKM.CS0_A〜C（処理前）、E2・E6・E10・E14・E18・E22・E24（処理後の時間）、CK24（対照 24 時間）
+    file: data_raw/P10/mmc2.xlsx
+    sheet: Table S1
+    header_row: 1
+    id_col: gene_id
+    column_pattern: "^FPKM\\.(CS0|CK24|E\\d+)_[A-Z]$"
+    time_of: {CS0: 0, CK24: 24}
+    time0_group: CS0
+    control_24h: CK24
+  P17:
+    # Li 2026（PBT 242:114573）ヘイワード、エチレン 24 時間。Dataset S1 = 差次的発現遺伝子（WGCNA のモジュール付き）
+    # 列 FPKM.CK0（処理前）、E4・E8・E16・E24、CK24
+    file: data_raw/P17/mmc2.xlsx
+    sheet: 0
+    header_row: 1
+    id_col: gene_id
+    column_pattern: "^FPKM\\.(CK0|CK24|E\\d+)_[A-Z]$"
+    time_of: {CK0: 0, CK24: 24}
+    time0_group: CK0
+    control_24h: CK24
+
+# P10 と P17 は同じ実験の試料（処理前・E24・CK24 の FPKM が完全に一致）。両方にある遺伝子は時刻を合わせて1本にする
+merge:
+  - {name: P10+P17, tables: [P10, P17]}
+
+# 表に出す注目遺伝子（Red5）。名前は論文での呼び方
+focus:
+  Acc28966: BAM3L（= BAM3.5、Acβ-AMY1）
+  Acc28117: BAM3.3（P6・P20。涼温で上がる）
+  Acc28118: BAM3.2（P6）
+  Acc16695: AdBAM3
+  Acc15874: AdBAM3.1
+  Acc23702: AdDOF3（P9 の Achn014701）
+  Acc16580: AdVAL2（P10）
+  Acc29456: AdKAN2（P10）
+  Acc21700: AdNAC3
+  Acc17357: AdNAC25
+  Acc22104: AdbHLH137-like（P17）
+  Acc18803: AdMYB19
+  Acc08682: AdEXPA1（P17）
+  Acc13940: AdPGC1
+  Acc09379: AdXTH14

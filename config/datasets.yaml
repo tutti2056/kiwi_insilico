@@ -1,0 +1,213 @@
+# 公開RNA-seqデータの一覧。
+#
+# accessions  : ENA で検索できる番号（BioProject・実験・ランのどれでもよい）
+# keep_samples: BioProject の中から使う試料だけ残す
+# rules       : 試料名（ENA の sample_title・experiment_title・library_name をつないだ文字列）に
+#               正規表現を当てて条件を割り当てる。上から順に試し、最初に当たったものを使う。
+#               ※ 実際の試料名は 01_fetch_runinfo.py を動かすまで分からない。
+#                  動かしたあと metadata/<データ名>_runs.tsv を見てルールを直すか、
+#                  02_make_samplesheet.py が作る samplesheet を手で直すこと（必ず目で確認する）。
+# design      : DESeq2 の式。none なら検定はせず、発現量の表（TPM・VST）だけ作る
+# contrasts   : [比べる列, 処理側, 対照側, 比較名]
+# source      : ENA / NGDC（手動ダウンロード）/ tables（生データが無く、補足表から取り込む）
+
+datasets:
+
+  P21:
+    title: Asiche 2018 讃岐ゴールド（プロピレン・5°C・20°C）
+    cultivar: Sanuki Gold
+    source: ENA
+    accessions: [DRX117209, DRX117210, DRX117211, DRX117212, DRX117213, DRX117214,
+                 DRX117215, DRX117216, DRX117217, DRX117218, DRX117219, DRX117220]
+    rules:
+      - {pattern: "(?i)(harvest|(^|[^0-9])D0([^0-9]|$)|day ?0([^0-9]|$))", group: D0, temp: 20, day: 0, ethylene: none, mcp: none}
+      - {pattern: "(?i)(propylene|prop)",                group: Prop5d,   temp: 20, day: 5,  ethylene: propylene, mcp: none}
+      - {pattern: "(?i)((^|[^0-9])5 ?(°?C|℃)|low ?temp)", group: LT5C_4w,  temp: 5,  day: 28, ethylene: none, mcp: repeated}
+      - {pattern: "(?i)((^|[^0-9])20 ?(°?C|℃)|room)",    group: RT20C_4w, temp: 20, day: 28, ethylene: none, mcp: repeated}
+    design: "~ group"
+    contrasts:
+      - [group, Prop5d,   D0,       ethylene]         # プロピレン5日 対 収穫時
+      - [group, LT5C_4w,  RT20C_4w, lowtemp]          # 5°C 対 20°C（どちらも 1-MCP 下・4週）
+      - [group, LT5C_4w,  D0,       lowtemp_vs_D0]    # 5°C 4週 対 収穫時
+      - [group, RT20C_4w, D0,       roomtemp_vs_D0]   # 20°C 4週 対 収穫時（時間の経過とエチレン非依存の室温の変化）
+
+  P6temp:
+    title: Gunaseelan 2019 Hort16A 0〜16°C
+    cultivar: Hort16A
+    source: ENA
+    accessions: [PRJNA472664]
+    # 論文では 24 時間・48 時間・8 日に採取している。この8試料がどの時点かを runs.tsv の試料名で必ず確かめる
+    keep_samples: [SAMN10723627, SAMN10723629, SAMN10723631, SAMN10723633,
+                   SAMN10723635, SAMN10723637, SAMN10723639, SAMN10723641]
+    rules:
+      - {pattern: "(?i)harvest",        group: H,   temp: NA, day: 0}
+      - {pattern: "(?<![0-9])0 ?°?C",   group: T0,  temp: 0,  day: 2}
+      - {pattern: "(?<![0-9])3 ?°?C",   group: T3,  temp: 3,  day: 2}
+      - {pattern: "(?<![0-9])8 ?°?C",   group: T8,  temp: 8,  day: 2}
+      - {pattern: "10 ?°?C",            group: T10, temp: 10, day: 2}
+      - {pattern: "12 ?°?C",            group: T12, temp: 12, day: 2}
+      - {pattern: "14 ?°?C",            group: T14, temp: 14, day: 2}
+      - {pattern: "16 ?°?C",            group: T16, temp: 16, day: 2}
+    design: none        # 反復なし。発現量の表だけ作り、順位で使う
+    contrasts: []
+
+  P6mat:
+    title: McAtee 2015 Hort16A 熟度系列（開花後 147・168・175・224 日）＋エチレン系列（231 日収穫、0・1・2・4 日）
+    cultivar: Hort16A
+    source: ENA
+    accessions: [PRJNA277383]
+    # P6 の S1 Table と BioSample（SAMN03389908〜916）で確認済み：8ライブラリとも反復なし。
+    #   熟度 1〜4 = 開花後 147・168・175・224 日（無処理）
+    #   エチレン系列 = 231 日に収穫、エチレン 100 ppm を1日処理、21°C。試料名は
+    #     "... ethylene induced ripening 231DAFB (no treatment control)" / "(+1 Day after treatement)" の形（treatement は原文の綴り）
+    # 熟度シグネチャー（s1/14）は treat = none の4点だけを使う。day はそこでは開花後日数。
+    # エチレン系列の day は処理後日数なので、treat を別にして熟度の計算に入らないようにしている。
+    keep_samples: [SAMN03389908, SAMN03389909, SAMN03389910, SAMN03389911, SAMN03389912,
+                   SAMN03389913, SAMN03389914, SAMN03389915, SAMN03389916]
+    rules:
+      - {pattern: "(?i)no treatment control",                 group: E0, treat: ethylene_series, day: 0}
+      - {pattern: "(?i)\\+ ?1 ?Day|ripening 1 day after",     group: E1, treat: ethylene_series, day: 1}
+      - {pattern: "(?i)\\+ ?2 ?Day|ripening 2 days? after",   group: E2, treat: ethylene_series, day: 2}
+      - {pattern: "(?i)\\+ ?4 ?Day|ripening 4 days? after",   group: E4, treat: ethylene_series, day: 4}
+      - {pattern: "(?i)(^|[^0-9])147 ?DAFB|Maturity ?1([^0-9]|$)", group: M147, treat: none, day: 147}
+      - {pattern: "(?i)(^|[^0-9])168 ?DAFB|Maturity ?2([^0-9]|$)", group: M168, treat: none, day: 168}
+      - {pattern: "(?i)(^|[^0-9])175 ?DAFB|Maturity ?3([^0-9]|$)", group: M175, treat: none, day: 175}
+      - {pattern: "(?i)(^|[^0-9])224 ?DAFB|Maturity ?4([^0-9]|$)", group: M224, treat: none, day: 224}
+    design: none
+    contrasts: []
+
+  P9:
+    title: Zhang 2018 ヘイワード 対照・エチレン・1-MCP 1日・4日（PRJNA445209）
+    cultivar: Hayward
+    source: ENA
+    accessions: [PRJNA445209]
+    # 補足図 S1 は 対照（CK）・エチレン・1-MCP × 1日・4日 × 3反復 = 18 試料を描いているが、
+    # 登録されているのは 12 試料（SRR6885590〜601）だけ。条件は BioSample の isolate 属性にだけ書かれている
+    #   例：SAMN08770277 = "1d control repeat1"、SAMN08770288 = "4d 1-MCP treatment repeat2"
+    # どの 12 試料かは 01 の runinfo（isolate 列）で確認する。群がそろわない比較は 05 が飛ばす。
+    # 1-MCP 区はエチレン生成が検出限界以下（本文 Fig. 1A）なので、system 2 を止めた対照として使える。
+    rules:
+      - {pattern: "(?i)(^|[^0-9])1 ?d.*(1-MCP|MCP)",       group: MCP1d, treat: MCP, day: 1, temp: 20}
+      - {pattern: "(?i)(^|[^0-9])4 ?d.*(1-MCP|MCP)",       group: MCP4d, treat: MCP, day: 4, temp: 20}
+      # ETH は単語の境界を付ける（大文字小文字を区別しないので、method・together の「eth」に当たるのを防ぐ）
+      - {pattern: "(?i)(^|[^0-9])1 ?d.*(\\bETH\\b|ethylene)", group: ETH1d, treat: ETH, day: 1, temp: 20}
+      - {pattern: "(?i)(^|[^0-9])4 ?d.*(\\bETH\\b|ethylene)", group: ETH4d, treat: ETH, day: 4, temp: 20}
+      - {pattern: "(?i)(^|[^0-9])1 ?d.*(CK|control)",      group: CK1d,  treat: CK,  day: 1, temp: 20}
+      - {pattern: "(?i)(^|[^0-9])4 ?d.*(CK|control)",      group: CK4d,  treat: CK,  day: 4, temp: 20}
+    design: "~ group"
+    contrasts:
+      - [group, ETH1d, CK1d, ethylene_1d]
+      - [group, ETH4d, CK4d, ethylene_4d]
+      - [group, MCP1d, CK1d, mcp_1d]
+      - [group, MCP4d, CK4d, mcp_4d]
+
+  P4:
+    title: Choi 2023 ヘイワード 対照・エチレン・1-MCP 0〜7日（GSE214748）
+    cultivar: Hayward
+    source: ENA
+    accessions: [PRJNA887009]
+    # 論文の試料名は GC-0D-1（Green kiwifruit, Control, 0 day, 反復1）、GE-…（エチレン）、GM-…（1-MCP）。
+    # 処理後 22°C で貯蔵。0D はエチレン・1-MCP の24時間処理の直後。
+    # 先頭の G は有っても無くても当たるようにし、前後に英字が無いことを条件にしている
+    rules:
+      - {pattern: "(?i)(^|[^A-Za-z])G?(C|Con|Control)[-_ ]?0 ?D?(?![0-9])", group: C_0, treat: C, day: 0}
+      - {pattern: "(?i)(^|[^A-Za-z])G?(C|Con|Control)[-_ ]?3 ?D?(?![0-9])", group: C_3, treat: C, day: 3}
+      - {pattern: "(?i)(^|[^A-Za-z])G?(C|Con|Control)[-_ ]?5 ?D?(?![0-9])", group: C_5, treat: C, day: 5}
+      - {pattern: "(?i)(^|[^A-Za-z])G?(C|Con|Control)[-_ ]?7 ?D?(?![0-9])", group: C_7, treat: C, day: 7}
+      - {pattern: "(?i)(^|[^A-Za-z])G?(E|ET|Ethylene)[-_ ]?0 ?D?(?![0-9])", group: E_0, treat: E, day: 0}
+      - {pattern: "(?i)(^|[^A-Za-z])G?(E|ET|Ethylene)[-_ ]?3 ?D?(?![0-9])", group: E_3, treat: E, day: 3}
+      - {pattern: "(?i)(^|[^A-Za-z])G?(E|ET|Ethylene)[-_ ]?5 ?D?(?![0-9])", group: E_5, treat: E, day: 5}
+      - {pattern: "(?i)(^|[^A-Za-z])G?(E|ET|Ethylene)[-_ ]?7 ?D?(?![0-9])", group: E_7, treat: E, day: 7}
+      - {pattern: "(?i)(^|[^A-Za-z0-9-])G?(M|MCP|1-MCP)[-_ ]?0 ?D?(?![0-9])", group: M_0, treat: M, day: 0}
+      - {pattern: "(?i)(^|[^A-Za-z0-9-])G?(M|MCP|1-MCP)[-_ ]?3 ?D?(?![0-9])", group: M_3, treat: M, day: 3}
+      - {pattern: "(?i)(^|[^A-Za-z0-9-])G?(M|MCP|1-MCP)[-_ ]?5 ?D?(?![0-9])", group: M_5, treat: M, day: 5}
+      - {pattern: "(?i)(^|[^A-Za-z0-9-])G?(M|MCP|1-MCP)[-_ ]?7 ?D?(?![0-9])", group: M_7, treat: M, day: 7}
+    design: "~ group"
+    contrasts:
+      - [group, E_0, C_0, ethylene_d0]
+      - [group, E_3, C_3, ethylene_d3]
+      - [group, E_5, C_5, ethylene_d5]
+      - [group, E_7, C_7, ethylene_d7]
+      - [group, M_0, C_0, mcp_d0]
+      - [group, M_3, C_3, mcp_d3]
+      - [group, M_5, C_5, mcp_d5]
+      - [group, M_7, C_7, mcp_d7]
+      - [group, M_3, M_0, mcp_time_d3]   # 1-MCP 下で時間とともに変わる（室温・エチレン非依存）
+      - [group, M_5, M_0, mcp_time_d5]
+      - [group, M_7, M_0, mcp_time_d7]
+    timecourse: {treat_col: treat, time_col: day, baseline_time: 0}
+
+  P16:
+    title: Yang 2025 ヘイワード 対照・エチレン・1-MCP・EBR × 0〜30日、20°C（PRJNA1222169）
+    cultivar: Hayward
+    source: ENA
+    accessions: [PRJNA1222169]
+    # 論文（Plant Physiol 197:kiaf084）：エチレン 100 µL/L・1-MCP 1 µL/L を24時間、EBR 10 µM を4回処理し、20°C で貯蔵。
+    # 0・1・2・4・6・10・18・30 日に3反復ずつ採取、計78試料。参照は Red5。果実の値（硬さ・エチレン・TSS・デンプンなど）は Fig 1。
+    # 試料名の付け方が分からないので、ルールではなく手で書いた試料表で割り当てる（前の解析の試料表を流用できる）。
+    # 群の名前は D0（処理前）と、CK_日・ETH_日・MCP_日・EBR_日（例 ETH_4）にそろえる。無い群の比較は 05 が飛ばす。
+    sample_table: config/samples/P16.tsv
+    design: "~ group"
+    contrasts:
+      - [group, ETH_1, CK_1, ethylene_d1]
+      - [group, ETH_2, CK_2, ethylene_d2]
+      - [group, ETH_4, CK_4, ethylene_d4]
+      - [group, ETH_6, CK_6, ethylene_d6]
+      - [group, ETH_10, CK_10, ethylene_d10]
+      - [group, ETH_18, CK_18, ethylene_d18]
+      - [group, ETH_30, CK_30, ethylene_d30]
+      - [group, MCP_1, CK_1, mcp_d1]
+      - [group, MCP_2, CK_2, mcp_d2]
+      - [group, MCP_4, CK_4, mcp_d4]
+      - [group, MCP_6, CK_6, mcp_d6]
+      - [group, MCP_10, CK_10, mcp_d10]
+      - [group, MCP_18, CK_18, mcp_d18]
+      - [group, MCP_30, CK_30, mcp_d30]
+      - [group, MCP_1, D0, mcp_time_d1]
+      - [group, MCP_2, D0, mcp_time_d2]
+      - [group, MCP_4, D0, mcp_time_d4]
+      - [group, MCP_6, D0, mcp_time_d6]
+      - [group, MCP_10, D0, mcp_time_d10]
+      - [group, MCP_18, D0, mcp_time_d18]
+      - [group, MCP_30, D0, mcp_time_d30]
+      - [group, CK_1, D0, control_time_d1]
+      - [group, CK_2, D0, control_time_d2]
+      - [group, CK_4, D0, control_time_d4]
+      - [group, CK_6, D0, control_time_d6]
+      - [group, CK_10, D0, control_time_d10]
+      - [group, CK_18, D0, control_time_d18]
+      - [group, CK_30, D0, control_time_d30]
+      - [group, EBR_1, CK_1, ebr_d1]
+      - [group, EBR_2, CK_2, ebr_d2]
+      - [group, EBR_4, CK_4, ebr_d4]
+      - [group, EBR_6, CK_6, ebr_d6]
+      - [group, EBR_10, CK_10, ebr_d10]
+      - [group, EBR_18, CK_18, ebr_d18]
+      - [group, EBR_30, CK_30, ebr_d30]
+    timecourse: {treat_col: treat, time_col: day, baseline_time: 0}
+
+  P12:
+    title: Lin 2024 金艶（A. eriantha × A. chinensis）自然追熟 1〜13日
+    cultivar: Jinyan
+    source: NGDC     # README の手順で手動ダウンロード
+    accessions: [PRJCA028378]
+    rules:
+      - {pattern: "(?i)(D|DAH|day)[-_ ]?1(?![0-9])",  group: D1,  day: 1}
+      - {pattern: "(?i)(D|DAH|day)[-_ ]?3(?![0-9])",  group: D3,  day: 3}
+      - {pattern: "(?i)(D|DAH|day)[-_ ]?5(?![0-9])",  group: D5,  day: 5}
+      - {pattern: "(?i)(D|DAH|day)[-_ ]?7(?![0-9])",  group: D7,  day: 7}
+      - {pattern: "(?i)(D|DAH|day)[-_ ]?9(?![0-9])",  group: D9,  day: 9}
+      - {pattern: "(?i)(D|DAH|day)[-_ ]?11(?![0-9])", group: D11, day: 11}
+      - {pattern: "(?i)(D|DAH|day)[-_ ]?13(?![0-9])", group: D13, day: 13}
+    design: "~ group"
+    contrasts:
+      - [group, D3, D1, d3]
+      - [group, D5, D1, d5]
+      - [group, D7, D1, d7]
+      - [group, D9, D1, d9]
+      - [group, D11, D1, d11]
+      - [group, D13, D1, d13]
+    timecourse: {treat_col: null, time_col: day, baseline_time: 1}
+
+  # P20（金棠3号・紅陽）は生データが無いが、補足資料に全遺伝子の発現量の表がある。
+  # 取り込みの設定は config/import_expression.yaml（s0_rnaseq/07_import_expression.py）。データ名は P20_JT・P20_HY。

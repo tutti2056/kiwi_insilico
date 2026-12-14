@@ -1,0 +1,105 @@
+# s1〜s5 の解析の設定。ここに書いた値は計画書の「用語の定義」「判定基準」と対応する。
+# 解析を始めたあとで値を変えるときは、変えた理由を記録すること。
+
+thresholds:
+  padj: 0.05          # 有意とする補正p値
+  lfc: 1.0            # 上がる・下がるとする log2 倍率（1 = 2倍）
+  min_tpm: 1.0        # どこかの条件で TPM がこれ以上の遺伝子だけ使う
+  # 結論が閾値に左右されないかを確かめる組み合わせ（感度分析）
+  sensitivity:
+    - {padj: 0.05, lfc: 1.0}
+    - {padj: 0.05, lfc: 0.585}   # 1.5倍
+    - {padj: 0.1,  lfc: 1.0}
+    - {padj: 0.1,  lfc: 0.585}
+
+# 解析1：シグネチャーを作る P21 の比較（datasets.yaml の比較名）
+signature_def:
+  dataset: P21
+  ethylene: ethylene            # プロピレン5日 対 収穫時
+  lowtemp: lowtemp              # 5°C 対 20°C（1-MCP 下）
+  lowtemp_vs_D0: lowtemp_vs_D0  # 5°C 対 収穫時
+  roomtemp_vs_D0: roomtemp_vs_D0  # 20°C 対 収穫時（エチレンから除く時間の効果）
+
+# 解析1：再現の検証に使う比較。axis はどのシグネチャーで照らすか
+# 反復のある比較は CAMERA（s1/12, R）と順位の検定（s1/13）の両方、反復の無い比較は順位の検定だけ
+validation:
+  - {dataset: P4, contrast: ethylene_d0, axis: ethylene}
+  - {dataset: P4, contrast: ethylene_d3, axis: ethylene}
+  - {dataset: P4, contrast: ethylene_d5, axis: ethylene}
+  - {dataset: P4, contrast: ethylene_d7, axis: ethylene}
+  - {dataset: P9, contrast: ethylene_1d, axis: ethylene}
+  - {dataset: P9, contrast: ethylene_4d, axis: ethylene}
+  # P6temp は s1/13 が温度ごとの比較（T<温度> 対 H）を自動で作る
+  - {dataset: P6temp, contrast: auto_temperatures, axis: lowtemp}
+  # P20_JT・P20_HY（補足資料の発現量の表）と補足表は、results/rnaseq/table_contrasts.tsv の axis に従って自動で加える
+  # （lowtemp = 涼温 対 室温 → LT、ethylene = エチレン 対 収穫時 → ETH）
+
+h1:
+  auc_min: 0.65       # 再現したとみなす AUC
+  eth_datasets: [P4, P9]    # エチレンシグネチャーの再現を必須とする研究（P20 の ETH_vs_Harvest は参考として並べる）
+  jaccard_max: 0.2    # 2つのシグネチャーの重なりの上限
+  cool_temps: [8, 10, 12]   # P6 で「涼温」とする温度
+
+# 解析1：熟度シグネチャー（P6mat）
+maturity:
+  dataset: P6mat
+  treat_col: treat
+  untreated_value: none
+  min_change: 1.0     # 最初と最後の熟度の差（log2）
+  tolerance: 0.1      # 単調とみなす許容（隣り合う熟度の逆向きの差がこれ以下なら許す）
+
+# 解析4：各研究の「収穫時」の試料（熟度を比べる）
+harvest_groups:
+  P21: D0
+  P6temp: H
+  P4: C_0
+  P9: CK1d
+  P16: D0
+  P12: D1
+  P20_JT: Harvest
+  P20_HY: Harvest
+
+# 解析4：品種ごとの低温応答の大きさ。exclude_signature_from で、その品種の測定に使うシグネチャーの作り元を変える
+# （作ったデータで測ると大きく出るので、別の研究で作ったシグネチャーで測る）
+lowtemp_induction:
+  - {cultivar: Sanuki Gold, dataset: P21, contrast: lowtemp, signature: LT_P6}
+  - {cultivar: Hort16A, dataset: P6temp, contrast: auto_cool_mean, signature: LT}
+  # 金棠・紅陽（P20_JT・P20_HY の CT_vs_RT）は table_contrasts.tsv（axis: lowtemp）から自動で加える（signature: LT）
+
+# 解析3：共発現に使う研究と閾値
+coexpression:
+  datasets: [P21, P6temp, P12, P4, P20_JT, P20_HY, P16]
+  r_min: 0.7          # 研究内の相関の下限（スピアマン）
+  min_studies: 2      # 何研究で一貫したら残すか
+  permutations: 20    # 偽の関係の割合を見積もる並べ替えの回数
+  # 同じ論文のデータは「一貫」を数えるとき1つとして数える（同じ研究室・同じ設計なので独立ではない）
+  paper_of: {P20_JT: P20, P20_HY: P20, P6temp: P6, P6mat: P6}
+  # H3 の判定には、低温だけで上がる糖化の遺伝子と細胞壁の遺伝子の平均の動きの相関が r_min 未満の研究だけを使う
+  # （似た動きの研究では、転写因子がどちらと共発現するかを区別できない。s3/34 の説明を参照）
+
+# 解析3：結合配列
+motifs:
+  upstream_bp: 1500
+  gc_bins: 10
+  background_per_gene: 10
+  pwm_file: refs/jaspar/JASPAR_CORE_plants_nonredundant_meme.txt
+  pwm_url: https://jaspar.elixir.no/download/data/2024/CORE/JASPAR2024_CORE_plants_non-redundant_pfms_meme.txt
+  pwm_pvalue: 1.0e-4      # PWM の一致とする1位置あたりの p 値（FIMO の既定と同じ）
+  pwm_name_patterns: [DREB, CBF, ERF, RAP2, NAC, ANAC, MYB, bHLH, WRKY, ABF, ABI, DOF, Dof]
+
+# 解析3：陽性対照（CTS1 → BAM3.3・BAM3.5、P20）
+positive_control:
+  tf: Acc12510          # CTS1（focus_genes.tsv）
+  targets: [Acc28966, Acc28117]   # BAM3.5、BAM3.3（P6 Fig 3 の番号。P20 の発現表で涼温だけで上がる）。
+                                  # s0_names の paper_name_mapping（P20:AcBAM3.3 = GenBank PQ932602）が「ほぼ同一」で当たった遺伝子も足す
+  motif: DRE_CRT
+
+# 解析3：転写因子ファミリーと結合配列の対応（候補の順位づけで使う）
+tf_motif_map:
+  AP2/ERF: [DRE_CRT, GCC_box]
+  NAC: [NACRS_core]
+  bHLH: [G_box]
+  bZIP: [ABRE, G_box]
+  WRKY: [W_box]
+  Dof: [DOF]
+  EIN3: [ERE]

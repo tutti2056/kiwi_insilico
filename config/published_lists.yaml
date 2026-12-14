@@ -1,0 +1,79 @@
+# 論文の補足資料にある「差次的発現遺伝子のリスト」と、このプロジェクトの再解析の結果を突き合わせる（s1/16）。
+# 目的は品質確認。同じ生データを別の方法（ゲノム・定量・検定）で解析して、どのくらい同じ遺伝子が選ばれるかを見る。
+#
+# 各リストの書き方
+#   name      : 結果の表に出す名前
+#   paper     : 論文
+#   parts     : 読むファイルとシート（複数あれば和集合）
+#     file      : プロジェクトからの相対パス
+#     sheet     : シート名か番号（省略で最初のシート）
+#     id_col    : 遺伝子IDの列（0 から数えた位置）
+#     filter    : 行を絞る条件（列の位置, 比較, 値）。例 [4, ">", 1] = 5列目の倍率が1より大きい
+#   id_type   : red5 / hongyang_v1（Achn 番号。s0_names/05 の相互ベストヒット表で Red5 に直す）
+#   id_pattern: この形に合う行だけを遺伝子として読む（表題や空行を除くため）
+#   compare   : 再解析のどれと比べるか
+#     signature: ETH / LT …… s1/11 のシグネチャー
+#     all_of   : [[データ名, 比較名, up/down], …] …… すべての比較でその向きに有意に変わった遺伝子
+#   note      : 比べ方の注意
+
+lists:
+  # ---------- P21（Asiche 2018, Sanuki Gold）Additional file 2〜5 ----------
+  # 論文の比較は「プロピレン 対 収穫時」と「5°C 4週 対 20°C 4週」で、このプロジェクトの ethylene・lowtemp と同じ。
+  # ただし論文は Hongyang v1（Achn 番号）・RPKM。列 4 = プロピレンの倍率、列 7 = 5°C/20°C の倍率。
+  - name: P21_propylene_up
+    paper: P21
+    parts:
+      - {file: data_raw/P21/AdditionalFile2_propylene_only.xlsx, id_col: 0, filter: [4, ">", 1]}
+      - {file: data_raw/P21/AdditionalFile4_both.xlsx,           id_col: 0, filter: [4, ">", 1]}
+      - {file: data_raw/P21/AdditionalFile5_antagonistic.xlsx,   id_col: 0, filter: [4, ">", 1]}
+    id_type: hongyang_v1
+    id_pattern: "^Achn\\d+"
+    compare: {all_of: [[P21, ethylene, up]]}
+    note: 同じ比較の再現性（プロピレンで上がる遺伝子）
+  - name: P21_lowtemp_up
+    paper: P21
+    parts:
+      - {file: data_raw/P21/AdditionalFile3_lowtemp_only.xlsx,   id_col: 0, filter: [7, ">", 1]}
+      - {file: data_raw/P21/AdditionalFile4_both.xlsx,           id_col: 0, filter: [7, ">", 1]}
+      - {file: data_raw/P21/AdditionalFile5_antagonistic.xlsx,   id_col: 0, filter: [7, ">", 1]}
+    id_type: hongyang_v1
+    id_pattern: "^Achn\\d+"
+    compare: {all_of: [[P21, lowtemp, up]]}
+    note: 同じ比較の再現性（5°C で 20°C より上がる遺伝子）
+  - name: P21_propylene_only_up_vs_ETH
+    paper: P21
+    parts:
+      - {file: data_raw/P21/AdditionalFile2_propylene_only.xlsx, id_col: 0, filter: [4, ">", 1]}
+    id_type: hongyang_v1
+    id_pattern: "^Achn\\d+"
+    compare: {signature: ETH}
+    note: 論文の「プロピレンだけ」と ETH シグネチャー。ETH は「室温で時間がたつだけで上がる遺伝子」も除くので、論文より狭い
+  - name: P21_lowtemp_up_vs_LT
+    paper: P21
+    parts:
+      - {file: data_raw/P21/AdditionalFile3_lowtemp_only.xlsx,   id_col: 0, filter: [7, ">", 1]}
+      - {file: data_raw/P21/AdditionalFile4_both.xlsx,           id_col: 0, filter: [7, ">", 1]}
+    id_type: hongyang_v1
+    id_pattern: "^Achn\\d+"
+    compare: {signature: LT}
+    note: 論文の低温で上がる遺伝子と LT シグネチャー。LT は「収穫時より上がる」も条件にしているので、論文より狭い
+
+  # ---------- P4（Choi 2023, ヘイワード）Supplementary Table S3 ----------
+  # シートごとに「エチレンで上がり 1-MCP で下がる」「エチレンで下がり 1-MCP で上がる」遺伝子（Red5 の Acc 番号）。
+  # 論文は edgeR・featureCounts。比較の相手はどちらも対照区（同じ日）。
+  - {name: P4_d0_upET_downMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "0D upET & downMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d0, up], [P4, mcp_d0, down]]}}
+  - {name: P4_d0_downET_upMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "0D downET & upMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d0, down], [P4, mcp_d0, up]]}}
+  - {name: P4_d3_upET_downMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "3D upET & downMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d3, up], [P4, mcp_d3, down]]}}
+  - {name: P4_d3_downET_upMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "3D downET & upMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d3, down], [P4, mcp_d3, up]]}}
+  - {name: P4_d5_upET_downMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "5D upET & downMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d5, up], [P4, mcp_d5, down]]}}
+  - {name: P4_d5_downET_upMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "5D downET & upMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d5, down], [P4, mcp_d5, up]]}}
+  - {name: P4_d7_upET_downMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "7D upET & downMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d7, up], [P4, mcp_d7, down]]}}
+  - {name: P4_d7_downET_upMCP, paper: P4, parts: [{file: data_raw/P4/TableS3_timecourse_DEGs_ET_MCP.xlsx, sheet: "7D downET & upMCP", id_col: 0}], id_type: red5, id_pattern: "^Acc\\d+",
+     compare: {all_of: [[P4, ethylene_d7, down], [P4, mcp_d7, up]]}}

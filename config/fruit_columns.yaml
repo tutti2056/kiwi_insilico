@@ -1,0 +1,21 @@
+# 果実の測定値の表（data/fruit_values.csv）の列名。左が解析で使う名前、右が表の実際の列名。
+# 旧計画の data/fig_values.csv の列名を既定にしている。表に無い列（TA・デンプンなど）は無くてもよい。
+file: data/fruit_values.csv
+columns:
+  study: 論文ID
+  figure: 図表
+  cultivar: 品種
+  treatment: 処理名
+  temp: 温度(°C)
+  ethylene: エチレン
+  mcp: 1-MCP
+  day: 日数
+  firmness: 硬度(N)
+  SSC: SSC(%)
+  TA: TA(%)
+  starch: デンプン(mg/g)
+  harvest_date: 収穫日
+# エチレンの列で「エチレンなし」とみなす値
+no_ethylene: [なし, none, "", "-", nan]
+# 1-MCP の列で「処理なし」とみなす値
+no_mcp: [なし, none, "", "-", nan]
