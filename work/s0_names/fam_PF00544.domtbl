@@ -1,0 +1,44 @@
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+Acc24836             -            381 Pectate_lyase_4      PF00544.26   350   8.9e-30  104.7   0.1   1   1   1.4e-32   1.5e-29  104.0   0.1    93   347   126   370   116   373 0.81 -
+Acc01666             -            331 Pectate_lyase_4      PF00544.26   350     3e-28   99.7   0.1   1   1   5.8e-31   6.4e-28   98.6   0.1    94   287    75   245    70   271 0.88 -
+Acc03432             -            382 Pectate_lyase_4      PF00544.26   350   3.4e-28   99.5   0.8   1   1   4.6e-31   5.1e-28   99.0   0.8    99   295   123   313   109   373 0.83 -
+Acc26549             -            399 Pectate_lyase_4      PF00544.26   350   1.6e-27   97.3   1.2   1   1   3.2e-30   3.5e-27   96.2   1.2    96   302   136   339   124   359 0.80 -
+Acc09732             -            394 Pectate_lyase_4      PF00544.26   350   2.1e-26   93.7   2.8   1   2       2.7     3e+03   -2.2   0.0   300   344    56   100    41   104 0.73 -
+Acc09732             -            394 Pectate_lyase_4      PF00544.26   350   2.1e-26   93.7   2.8   2   2   2.7e-29     3e-26   93.2   1.2    94   301   130   334   125   370 0.83 -
+Acc20545             -            479 Pectate_lyase_4      PF00544.26   350   3.1e-26   93.1   7.1   1   1   7.6e-29   8.4e-26   91.7   7.1    93   299   213   416   209   438 0.82 -
+Acc21781             -            266 Pectate_lyase_4      PF00544.26   350   2.9e-25   89.9   0.9   1   1     5e-28   5.5e-25   89.0   0.9   122   301    30   204     5   227 0.77 -
+Acc27597             -            491 Pectate_lyase_4      PF00544.26   350   5.6e-25   88.9   3.5   1   1   1.1e-27   1.2e-24   87.9   3.5    89   346   145   404    96   407 0.79 -
+Acc24662             -            490 Pectate_lyase_4      PF00544.26   350   1.6e-24   87.4   3.0   1   1   3.7e-27     4e-24   86.1   3.1    89   346   145   404   136   407 0.77 -
+Acc04098             -            438 Pectate_lyase_4      PF00544.26   350   1.5e-22   80.9   1.4   1   1   2.2e-25   2.4e-22   80.3   1.4    89   286   166   359   107   371 0.81 -
+Acc00256             -            448 Pectate_lyase_4      PF00544.26   350     1e-21   78.2   6.9   1   1   1.7e-24   1.9e-21   77.3   6.9    91   299   180   385   172   440 0.75 -
+Acc03373             -            404 Pectate_lyase_4      PF00544.26   350   2.1e-21   77.2   7.3   1   1   3.7e-24   4.1e-21   76.2   7.3    94   328   139   373   132   397 0.72 -
+Acc02463             -            403 Pectate_lyase_4      PF00544.26   350   3.4e-21   76.5   4.9   1   1   6.6e-24   7.3e-21   75.4   4.8    91   281   135   321   128   338 0.81 -
+Acc24962             -            450 Pectate_lyase_4      PF00544.26   350   3.7e-21   76.4   8.6   1   1   6.5e-24   7.1e-21   75.5   8.6    92   298   183   386   179   441 0.78 -
+Acc08896             -            448 Pectate_lyase_4      PF00544.26   350   5.1e-21   75.9   7.4   1   1   9.3e-24     1e-20   74.9   7.4    91   298   180   384   171   440 0.76 -
+Acc26793             -            441 Pectate_lyase_4      PF00544.26   350   5.5e-21   75.8   4.8   1   1     1e-23   1.1e-20   74.8   4.1   147   296   239   374   230   399 0.88 -
+Acc02008             -            462 Pectate_lyase_4      PF00544.26   350   5.6e-21   75.8   7.1   1   1   9.6e-24   1.1e-20   74.9   7.1    92   321   195   422   188   454 0.76 -
+Acc33389             -            402 Pectate_lyase_4      PF00544.26   350     7e-21   75.5   5.0   1   1   1.4e-23   1.5e-20   74.4   5.0    94   294   136   333   131   376 0.85 -
+Acc08218             -            404 Pectate_lyase_4      PF00544.26   350   2.3e-20   73.8   7.9   1   1   3.7e-23   4.1e-20   73.0   7.9    94   298   139   339   132   397 0.75 -
+Acc22048             -            406 Pectate_lyase_4      PF00544.26   350     3e-20   73.4   5.9   1   1   8.1e-23   8.9e-20   71.9   5.9   116   293   164   336   132   344 0.74 -
+Acc08464             -            483 Pectate_lyase_4      PF00544.26   350   5.1e-20   72.6   5.9   1   1   9.5e-23     1e-19   71.6   5.9    94   347   154   410   144   412 0.75 -
+Acc29689             -            404 Pectate_lyase_4      PF00544.26   350   7.7e-20   72.1   4.1   1   1   1.4e-22   1.5e-19   71.1   4.1   146   296   201   337   134   381 0.74 -
+Acc08513             -            485 Pectate_lyase_4      PF00544.26   350     2e-19   70.7   5.1   1   1   3.5e-22   3.8e-19   69.8   5.1    95   347   155   410   144   412 0.74 -
+Acc18073             -            404 Pectate_lyase_4      PF00544.26   350   2.3e-19   70.5   4.8   1   1   4.6e-22     5e-19   69.4   4.8   146   282   201   323   133   353 0.76 -
+Acc32003             -            554 Pectate_lyase_4      PF00544.26   350   3.9e-19   69.8   3.4   1   1     6e-22   6.6e-19   69.0   3.4    96   337   184   422   177   439 0.73 -
+Acc18239             -            444 Pectate_lyase_4      PF00544.26   350   4.1e-19   69.7   6.2   1   1     7e-22   7.7e-19   68.8   6.2    95   293   181   376   128   380 0.84 -
+Acc06309             -            438 Pectate_lyase_4      PF00544.26   350   1.1e-18   68.2   3.8   1   1   1.9e-21   2.1e-18   67.3   3.8    95   293   173   368   165   376 0.80 -
+Acc29913             -            446 Pectate_lyase_4      PF00544.26   350   2.6e-18   67.0   6.5   1   1   4.3e-21   4.7e-18   66.2   6.5    96   296   184   381   177   424 0.83 -
+Acc31414             -            265 Pectate_lyase_4      PF00544.26   350     1e-17   65.1   4.5   1   1   1.8e-20     2e-17   64.1   4.5   114   293    20   195     5   204 0.80 -
+Acc19329             -            375 Pectate_lyase_4      PF00544.26   350   6.8e-16   59.1   6.4   1   1   1.2e-18   1.3e-15   58.1   6.4   150   284   202   322   134   336 0.82 -
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /Users/tsuchiakira/Desktop/kiwi_insilico-1/refs/pfam/PF00544.hmm
+# Target file:     /Users/tsuchiakira/Desktop/kiwi_insilico-1/work/s0_names/red5_longest.faa
+# Option settings: hmmsearch --domtblout /Users/tsuchiakira/Desktop/kiwi_insilico-1/work/s0_names/fam_PF00544.domtbl -E 1e-3 --cpu 8 /Users/tsuchiakira/Desktop/kiwi_insilico-1/refs/pfam/PF00544.hmm /Users/tsuchiakira/Desktop/kiwi_insilico-1/work/s0_names/red5_longest.faa 
+# Current dir:     /Users/tsuchiakira/Desktop/kiwi_insilico-1
+# Date:            Mon Dec 14 17:38:11 2026
+# [ok]

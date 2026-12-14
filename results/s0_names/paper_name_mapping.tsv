@@ -1,0 +1,128 @@
+paper	name_in_paper	id_in_paper	red5_gene	is_BAM_family	proposed_name	pident	qcov	confidence	hongyang_check
+P6	BAM3.1	Acc15874	Acc15874	yes	AcBAM3a	100.0	1.00	IDで一致	
+P6	BAM3.2	Acc28118	Acc28118	yes	AcBAM3d	100.0	1.00	IDで一致	
+P6	BAM3.3	Acc28117	Acc28117	yes	AcBAM3c	100.0	1.00	IDで一致	
+P6	BAM3.4	Acc16695	Acc16695	yes	AcBAM3b	100.0	1.00	IDで一致	
+P6	BAM3.5	Acc28966	Acc28966	yes	AcBAM3f	100.0	1.00	IDで一致	
+P6	BAM9	Acc33143	Acc33143	yes	AcBAM9	100.0	1.00	IDで一致	
+P8	AdBAM3.1	Acc15874	Acc15874	yes	AcBAM3a	100.0	1.00	IDで一致	
+P8	AdBAM3L	Acc28966	Acc28966	yes	AcBAM3f	100.0	1.00	IDで一致	
+P8	AdBAM9							配列なし（IDなし（論文の補足資料から記入すると比較できる））	
+P9	AdBAM3L	Acc28966	Acc28966	yes	AcBAM3f	100.0	1.00	IDで一致	
+P10	AdBAM3	Acc16695	Acc16695	yes	AcBAM3b	100.0	1.00	IDで一致	
+P10	AdBAM3.1	Acc15874	Acc15874	yes	AcBAM3a	100.0	1.00	IDで一致	
+P10	AdBAM3L	Acc28966	Acc28966	yes	AcBAM3f	100.0	1.00	IDで一致	
+P11	AcBAM3.1							配列なし（IDなし（論文の補足資料から記入すると比較できる））	
+P11	AcBAM3.3							配列なし（IDなし（論文の補足資料から記入すると比較できる））	
+P11	AcBAM3.5							配列なし（IDなし（論文の補足資料から記入すると比較できる））	
+P17	AdBAM3	Acc16695	Acc16695	yes	AcBAM3b	100.0	1.00	IDで一致	
+P17	AdBAM3L	Acc28966	Acc28966	yes	AcBAM3f	100.0	1.00	IDで一致	
+P19	AcBAM1							配列なし（IDなし（論文の補足資料から記入すると比較できる））	
+P19	AcBAM3							配列なし（IDなし（論文の補足資料から記入すると比較できる））	
+P20	AcBAM3.3	PQ932602	Acc15874	yes	AcBAM3a	92.5	1.00	よく似る（品種差か近い重複遺伝子。系統樹で確認）	
+P20	AcBAM3.5	Acc28966	Acc28966	yes	AcBAM3f	100.0	1.00	IDで一致	
+P21	Acβ-AMY1	Achn141771						配列なし（Hongyang v1 にIDが無い）	
+P21	Acβ-AMY2	Achn212571						配列なし（Hongyang v1 にIDが無い）	
+P7	AaBAM3.1	MT263012	Acc15874	yes	AcBAM3a	90.7	1.00	よく似る（品種差か近い重複遺伝子。系統樹で確認）	
+P20	AcBAM3.1	Acc15874	Acc15874	yes	AcBAM3a	100.0	1.00	IDで一致	
+P20	AcBAM3.2	Acc28118	Acc28118	yes	AcBAM3d	100.0	1.00	IDで一致	
+P20	AcCTS2	Acc05562	Acc05562	no		100.0	1.00	IDで一致	
+P5	Acβ-AMY1	FG525163	Acc28966	yes	AcBAM3f	100.0	0.97	配列がほぼ同一（同じ遺伝子）	
+P5	Acβ-AMY2	Achn212571						配列なし（Hongyang v1 にIDが無い）	
+P6	ERF180	Acc28015	Acc28015	no		100.0	1.00	IDで一致	
+P6	ERF41	Acc03503	Acc03503	no		100.0	1.00	IDで一致	
+P9	AdBAM3L	Achn141771						配列なし（Hongyang v1 にIDが無い）	
+P9	AdBAM3L	KX383649.1	Acc28966	yes	AcBAM3f	98.7	1.00	配列がほぼ同一（同じ遺伝子）	
+P9	AdDOF3	Achn014701						配列なし（Hongyang v1 にIDが無い）	
+P9	AdERF10	Achn359661						配列なし（Hongyang v1 にIDが無い）	
+P9	AdERF64	Achn187281						配列なし（Hongyang v1 にIDが無い）	
+P9	AdNAC5	Achn377511						配列なし（Hongyang v1 にIDが無い）	
+P9	AdNAC6	Achn208181						配列なし（Hongyang v1 にIDが無い）	
+P9	AdHB1	Achn265441						配列なし（Hongyang v1 にIDが無い）	
+P9	AdWRKY1	Achn329191						配列なし（Hongyang v1 にIDが無い）	
+P9	AdbHLH1	Achn337481						配列なし（Hongyang v1 にIDが無い）	
+P9	AdDOF4	Achn355141						配列なし（Hongyang v1 にIDが無い）	
+P9	AdPL1	Achn039701						配列なし（Hongyang v1 にIDが無い）	
+P9	AdPL2	Achn369801						配列なし（Hongyang v1 にIDが無い）	
+P9	AdPME1	Achn306151						配列なし（Hongyang v1 にIDが無い）	
+P9	AdMAN1	Achn197721						配列なし（Hongyang v1 にIDが無い）	
+P9	AdXTH5	Achn349841						配列なし（Hongyang v1 にIDが無い）	
+P9	AdXTH6	Achn220651						配列なし（Hongyang v1 にIDが無い）	
+P9	AdACO1	Achn341521						配列なし（Hongyang v1 にIDが無い）	
+P9	AdACO5	Achn157111						配列なし（Hongyang v1 にIDが無い）	
+P9	AdACS1	Achn364251						配列なし（Hongyang v1 にIDが無い）	
+P12	AcBAM1	Actinidia27300						配列なし（hongyang_v3 未入手）	
+P12	AcBAM3.1	Actinidia10870						配列なし（hongyang_v3 未入手）	
+P12	AcBAM3.2	Actinidia31484						配列なし（hongyang_v3 未入手）	
+P12	AcBAM3.3	Actinidia03409						配列なし（hongyang_v3 未入手）	
+P12	AcBAM3.4	Actinidia14163						配列なし（hongyang_v3 未入手）	
+P12	AcBAM9	Actinidia00051						配列なし（hongyang_v3 未入手）	
+P10	AdVAL2	Acc16580	Acc16580	no		100.0	1.00	IDで一致	
+P10	AdKAN2	Acc29456	Acc29456	no		100.0	1.00	IDで一致	
+P10	AdDof3	Acc23702	Acc23702	no		100.0	1.00	IDで一致	
+P17	AdbHLH137-like	Acc22104	Acc22104	no		100.0	1.00	IDで一致	
+P17	AdEXPA1	Acc08682	Acc08682	no		100.0	1.00	IDで一致	
+P17	AdPGC1	Acc13940	Acc13940	no		100.0	1.00	IDで一致	
+P17	AdXTH14	Acc09379	Acc09379	no		100.0	1.00	IDで一致	
+P17	AdNAC3	Acc21700	Acc21700	no		100.0	1.00	IDで一致	
+P17	AdNAC25	Acc17357	Acc17357	no		100.0	1.00	IDで一致	
+P17	AdMYB19	Acc18803	Acc18803	no		100.0	1.00	IDで一致	
+P20	AcBAM3.3	Acc28117	Acc28117	yes	AcBAM3c	100.0	1.00	IDで一致	
+P14	AdZAT5	Achn248441						配列なし（Hongyang v1 にIDが無い）	
+P14	AdZAT5	Acc20475	Acc20475	no		100.0	1.00	IDで一致	
+P14	AdNAC083	Achn169681						配列なし（Hongyang v1 にIDが無い）	
+P14	AdNAC083	Acc06142	Acc06142	no		100.0	1.00	IDで一致	
+P14	AdMYBR4	Achn217431						配列なし（Hongyang v1 にIDが無い）	
+P14	AdMYBR4	Acc29824	Acc29824	no		100.0	1.00	IDで一致	
+P14	AdPL5	Achn315151						配列なし（Hongyang v1 にIDが無い）	
+P14	AdPL5	Acc29689	Acc29689	no		100.0	1.00	IDで一致	
+P14	Adb-Gal5	Achn294421						配列なし（Hongyang v1 にIDが無い）	
+P14	Adb-Gal5	Acc10736	Acc10736	no		100.0	1.00	IDで一致	
+P14	AdPME1	Achn102711						配列なし（Hongyang v1 にIDが無い）	
+P14	AdPME1	Acc27094	Acc27094	no		100.0	1.00	IDで一致	
+P14	AdGAL1	Achn155581						配列なし（Hongyang v1 にIDが無い）	
+P14	AdGAL1	Acc23330	Acc23330	no		100.0	1.00	IDで一致	
+P14	AdDOF3	Achn014701						配列なし（Hongyang v1 にIDが無い）	
+P14	AdDOF3	Acc23702	Acc23702	no		100.0	1.00	IDで一致	
+P14	AdMAN1	Achn197721						配列なし（Hongyang v1 にIDが無い）	
+P14	AdMAN1	Acc04619	Acc04619	no		100.0	1.00	IDで一致	
+P14	AdPL1	Achn039701						配列なし（Hongyang v1 にIDが無い）	
+P14	AdPL1	Acc18073	Acc18073	no		100.0	1.00	IDで一致	
+P21	AcPG	Achn051381						配列なし（Hongyang v1 にIDが無い）	
+P21	AcEXP1	Achn336951						配列なし（Hongyang v1 にIDが無い）	
+P21	AcXET2	Achn387971						配列なし（Hongyang v1 にIDが無い）	
+P21	AcGA2ox1	Achn209941						配列なし（Hongyang v1 にIDが無い）	
+P21	AcNAC6	Achn289291						配列なし（Hongyang v1 にIDが無い）	
+P21	AcMADS1	Achn061601						配列なし（Hongyang v1 にIDが無い）	
+P21	AcbZIP1	Achn135561						配列なし（Hongyang v1 にIDが無い）	
+P21	AcACS1	Achn364251						配列なし（Hongyang v1 にIDが無い）	
+P21	AcACO2	Achn326461						配列なし（Hongyang v1 にIDが無い）	
+P21	AcPL1	Achn070291						配列なし（Hongyang v1 にIDが無い）	
+P21	AcXET1	Achn349851						配列なし（Hongyang v1 にIDが無い）	
+P21	Acβ-GAL	Achn123061						配列なし（Hongyang v1 にIDが無い）	
+P21	AcNAC7	Achn104221						配列なし（Hongyang v1 にIDが無い）	
+P21	AcACO3	Achn150611						配列なし（Hongyang v1 にIDが無い）	
+P21	AcPL2	Achn315151						配列なし（Hongyang v1 にIDが無い）	
+P21	AcPMEi	Achn319051						配列なし（Hongyang v1 にIDが無い）	
+P21	AcADH	Achn262421						配列なし（Hongyang v1 にIDが無い）	
+P21	AcGA2ox2	Achn218871						配列なし（Hongyang v1 にIDが無い）	
+P21	AcNAC5	Achn169421						配列なし（Hongyang v1 にIDが無い）	
+P21	AcbZIP2	Achn227711						配列なし（Hongyang v1 にIDが無い）	
+P21	AcPL2	HQ108112	Acc32003	no		88.9	1.00	似ていない（別の遺伝子の可能性が高い）	
+P21	Acβ-AMY1	FG525163	Acc28966	yes	AcBAM3f	100.0	0.97	配列がほぼ同一（同じ遺伝子）	
+P5	AcACO2	Achn326461						配列なし（Hongyang v1 にIDが無い）	
+P5	AcACO3	Achn150611						配列なし（Hongyang v1 にIDが無い）	
+P5	AcACS1	Achn364251						配列なし（Hongyang v1 にIDが無い）	
+P5	AcPL2	HQ108112	Acc32003	no		88.9	1.00	似ていない（別の遺伝子の可能性が高い）	
+P5	AcXET1	Achn349851						配列なし（Hongyang v1 にIDが無い）	
+P5	AcXET2	Achn387971						配列なし（Hongyang v1 にIDが無い）	
+P5	AcPMEi	FG458520	Acc03558	no		84.0	1.00	似ていない（別の遺伝子の可能性が高い）	
+P5	AcGA2ox2	Achn218871						配列なし（Hongyang v1 にIDが無い）	
+P5	AcMADS2	Achn235371						配列なし（Hongyang v1 にIDが無い）	
+P5	AcNAC3	Achn289291						配列なし（Hongyang v1 にIDが無い）	
+P5	AcNAC4	Achn169421						配列なし（Hongyang v1 にIDが無い）	
+P5	AcPG	AF152756	Acc13940	no		99.1	1.00	配列がほぼ同一（同じ遺伝子）	
+P5	AcEXP1	AY390358	Acc32338	no		99.1	1.00	配列がほぼ同一（同じ遺伝子）	
+P3	AcNAC5	Acc17357	Acc17357	no		100.0	1.00	IDで一致	
+P3	AcNAC6	Acc09579	Acc09579	no		100.0	1.00	IDで一致	
+P14	AdPL1	HQ108112	Acc32003	no		88.9	1.00	似ていない（別の遺伝子の可能性が高い）	

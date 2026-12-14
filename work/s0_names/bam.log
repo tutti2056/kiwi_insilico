@@ -1,0 +1,222 @@
+IQ-TREE version 3.1.4 for MacOS ARM 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    doakiyoshinoMac-Studio.local (SSE4.2, 64 GB RAM)
+Command: /Users/tsuchiakira/miniforge3/envs/kiwi/bin/iqtree3 -s work/s0_names/bam.trim.aln -m MFP -B 1000 -T AUTO --threads-max 8 --prefix work/s0_names/bam -redo --quiet
+Seed:    425401 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Mon Dec 14 17:36:11 2026
+Kernel:  SSE2 - auto-detect threads (12 CPU cores detected)
+
+Reading alignment file work/s0_names/bam.trim.aln ... Fasta format detected
+Reading fasta file: done in 0.000462055 secs using 78.56% CPU
+Alignment most likely contains protein sequences
+Constructing alignment: done in 0.000707865 secs using 68.23% CPU
+Alignment has 51 sequences with 353 columns, 353 distinct patterns
+314 parsimony-informative, 17 singleton sites, 22 constant sites
+WARNING: Some sequence names are changed as follows:
+P5__Acβ-AMY1__FG525163 -> P5__Ac__-AMY1__FG525163
+P21__Acβ-AMY1__FG525163 -> P21__Ac__-AMY1__FG525163
+
+                          Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 8.51154e-05 secs using 93.99% CPU
+   1  Acc00234                    0.85%    passed     96.07%
+   2  Acc08918                    0.85%    passed     97.53%
+   3  Acc09124                    1.13%    passed     89.18%
+   4  Acc15000                    1.42%    passed     96.46%
+   5  Acc15874                    0.85%    passed     98.89%
+   6  Acc16695                    0.85%    passed     99.94%
+   7  Acc19330                    0.57%    passed     67.21%
+   8  Acc20200                    1.13%    passed     96.99%
+   9  Acc20201                    1.13%    passed     96.00%
+  10  Acc22625                    1.13%    passed     88.04%
+  11  Acc28117                   37.96%    passed     79.27%
+  12  Acc28118                    0.85%    passed     99.69%
+  13  Acc28681                    1.13%    passed     84.95%
+  14  Acc28760                    0.85%    passed     97.90%
+  15  Acc28966                    0.85%    passed     99.96%
+  16  Acc33143                    2.27%    passed     25.12%
+  17  AtBAM3                      0.85%    passed     98.66%
+  18  AtBAM4                      0.85%    passed     88.70%
+  19  AtBAM1                      0.85%    passed     99.68%
+  20  AtBAM2                      1.13%    passed     99.29%
+  21  AtBAM8                      1.13%    passed     85.10%
+  22  AtBAM9                      3.12%    failed      0.74%
+  23  AtBAM7                      1.13%    passed     99.70%
+  24  AtBAM6                      1.42%    passed     40.64%
+  25  AtBAM5                      1.13%    passed     48.37%
+  26  Ach00g090661                0.85%    passed     97.53%
+  27  Ach01g217211                0.85%    passed     96.07%
+  28  Ach08g302621                1.13%    passed     88.60%
+  29  Ach13g307661               21.81%    passed     71.15%
+  30  Ach14g269061                0.85%    passed     98.89%
+  31  Ach15g001191                0.85%    passed     99.99%
+  32  Ach18g072001                1.13%    passed     98.05%
+  33  Ach20g367861               18.13%    passed     98.59%
+  34  Ach24g322221                0.85%    passed     99.67%
+  35  Ach24g407491                2.83%    passed     99.14%
+  36  Ach24g407511                5.10%    passed     99.52%
+  37  Ach25g141771                0.85%    passed     99.96%
+  38  Ach25g177251               18.13%    passed     99.24%
+  39  Ach25g177681                0.85%    passed     97.35%
+  40  Ach29g387071                2.27%    passed     20.04%
+  41  P20__AcBAM3.3__PQ932602     0.85%    passed     99.95%
+  42  P7__AaBAM3.1__MT263012      0.85%    passed     99.83%
+  43  P5__Ac__-AMY1__FG525163    61.19%    passed     52.25%
+  44  P9__AdBAM3L__KX383649.1     0.85%    passed     99.96%
+  45  P21__AcPL2__HQ108112       56.09%    failed      0.19%
+  46  P21__Ac__-AMY1__FG525163   61.19%    passed     52.25%
+  47  P5__AcPL2__HQ108112        56.09%    failed      0.19%
+  48  P5__AcPMEi__FG458520       82.44%    failed      4.20%
+  49  P5__AcPG__AF152756         71.39%    failed      0.02%
+  50  P5__AcEXP1__AY390358       53.26%    failed      0.10%
+  51  P14__AdPL1__HQ108112       56.09%    failed      0.19%
+WARNING: 8 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                      12.59%  7 sequences failed composition chi2 test (p-value<5%; df=19)
+NOTE: Ach01g217211 is identical to Acc00234 but kept for subsequent analysis
+NOTE: Ach00g090661 is identical to Acc08918 but kept for subsequent analysis
+NOTE: Ach14g269061 is identical to Acc15874 but kept for subsequent analysis
+NOTE: Ach25g141771 is identical to Acc28966 but kept for subsequent analysis
+NOTE: P21__Ac__-AMY1__FG525163 is identical to P5__Ac__-AMY1__FG525163 but kept for subsequent analysis
+NOTE: P5__AcPL2__HQ108112 is identical to P21__AcPL2__HQ108112 but kept for subsequent analysis
+Checking for duplicate sequences: done in 0.000183821 secs using 72.35% CPU
+Identifying sites to remove: done in 0.000352144 secs using 94% CPU
+NOTE: 1 identical sequences (see below) will be ignored for subsequent analysis
+NOTE: P14__AdPL1__HQ108112 (identical to P21__AcPL2__HQ108112) is ignored but added at the end
+Alignment was printed to work/s0_names/bam.uniqueseq.phy
+
+For your convenience alignment with unique sequences printed to work/s0_names/bam.uniqueseq.phy
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.006 seconds
+Measuring multi-threading efficiency up to 8 CPU cores
+Increase to 10 rounds for branch lengths
+38 trees examined
+Threads: 1 / Time: 8.181 sec / Speedup: 1.000 / Efficiency: 100% / LogL: -18414
+Threads: 2 / Time: 6.305 sec / Speedup: 1.297 / Efficiency: 65% / LogL: -18414
+Threads: 3 / Time: 4.958 sec / Speedup: 1.650 / Efficiency: 55% / LogL: -18414
+Threads: 4 / Time: 4.417 sec / Speedup: 1.852 / Efficiency: 46% / LogL: -18414
+Determining AUTO threadcount: done in 23.8629 secs using 155.7% CPU
+BEST NUMBER OF THREADS: 3
+
+Perform fast likelihood tree search using LG+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -9893.100
+Optimal log-likelihood: -9893.013
+Proportion of invariable sites: 0.013
+Gamma shape alpha: 1.700
+Parameters optimization took 1 rounds (0.043 sec)
+Time for fast ML tree search: 0.532 seconds
+
+NOTE: ModelFinder requires 30 MB RAM!
+ModelFinder will test up to 1232 protein models (sample size: 353 epsilon: 0.100) ...
+Akaike Information Criterion:           Q.PLANT+G4
+Corrected Akaike Information Criterion: Q.PLANT+G4
+Bayesian Information Criterion:         Q.PLANT+G4
+Best-fit model: Q.PLANT+G4 chosen according to BIC
+
+All model information printed to work/s0_names/bam.model.gz
+CPU time for ModelFinder: 75.991 seconds (0h:1m:15s)
+Wall-clock time for ModelFinder: 41.515 seconds (0h:0m:41s)
+Generating 1000 samples for ultrafast bootstrap (seed: 425401)...
+
+NOTE: 12 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+1. Initial log-likelihood: -9890.379
+2. Current log-likelihood: -9871.014
+3. Current log-likelihood: -9869.862
+Optimal log-likelihood: -9869.841
+Gamma shape alpha: 1.341
+Parameters optimization took 3 rounds (0.187 sec)
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.18598 secs using 294.6% CPU
+Computing ML distances took 0.186083 sec (of wall-clock time) 0.547912 sec (of CPU time)
+WARNING: Some pairwise ML distances are too long (saturated)
+Setting up auxiliary I and S matrices: done in 6.38962e-05 secs using 118.9% CPU
+Constructing RapidNJ tree: done in 0.00150394 secs using 43.62% CPU
+Computing RapidNJ tree took 0.001615 sec (of wall-clock time) 0.000742 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -9974.667
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.312 second
+Computing log-likelihood of 98 initial trees ... 1.459 seconds
+Current best score: -9869.841
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -9869.384
+BETTER TREE FOUND at iteration 4: -9869.383
+Iteration 10 / LogL: -9870.522 / Time: 0h:0m:47s
+UPDATE BEST LOG-LIKELIHOOD: -9869.383
+Iteration 20 / LogL: -9869.383 / Time: 0h:0m:50s
+Finish initializing candidate tree set (10)
+Current best tree score: -9869.383 / CPU time: 8.379
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Iteration 30 / LogL: -9870.232 / Time: 0h:0m:55s (0h:0m:35s left)
+Iteration 40 / LogL: -9870.032 / Time: 0h:0m:59s (0h:0m:30s left)
+Iteration 50 / LogL: -9869.640 / Time: 0h:1m:4s (0h:0m:24s left)
+Log-likelihood cutoff on original alignment: -9896.196
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 51: -9869.185
+BETTER TREE FOUND at iteration 52: -9869.178
+Iteration 60 / LogL: -9870.003 / Time: 0h:1m:8s (0h:0m:42s left)
+Iteration 70 / LogL: -9869.307 / Time: 0h:1m:13s (0h:0m:37s left)
+Iteration 80 / LogL: -9870.436 / Time: 0h:1m:17s (0h:0m:33s left)
+Iteration 90 / LogL: -9872.036 / Time: 0h:1m:22s (0h:0m:28s left)
+Iteration 100 / LogL: -9900.600 / Time: 0h:1m:27s (0h:0m:24s left)
+Log-likelihood cutoff on original alignment: -9896.196
+NOTE: Bootstrap correlation coefficient of split occurrence frequencies: 0.991
+Iteration 110 / LogL: -9870.576 / Time: 0h:1m:32s (0h:0m:41s left)
+Iteration 120 / LogL: -9873.090 / Time: 0h:1m:36s (0h:0m:37s left)
+Iteration 130 / LogL: -9870.790 / Time: 0h:1m:41s (0h:0m:32s left)
+Iteration 140 / LogL: -9875.377 / Time: 0h:1m:47s (0h:0m:28s left)
+Iteration 150 / LogL: -9869.427 / Time: 0h:1m:51s (0h:0m:23s left)
+Log-likelihood cutoff on original alignment: -9896.196
+TREE SEARCH COMPLETED AFTER 153 ITERATIONS / Time: 0h:1m:53s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -9869.178
+Optimal log-likelihood: -9869.178
+Gamma shape alpha: 1.344
+Parameters optimization took 1 rounds (0.036 sec)
+BEST SCORE FOUND : -9869.178
+Creating bootstrap support values...
+Split supports printed to NEXUS file work/s0_names/bam.splits.nex
+Total tree length: 19.803
+
+Total number of iterations: 153
+CPU time used for tree search: 135.109 sec (0h:2m:15s)
+Wall-clock time used for tree search: 71.101 sec (0h:1m:11s)
+Total CPU time used: 212.401 sec (0h:3m:32s)
+Total wall-clock time used: 113.204 sec (0h:1m:53s)
+
+Computing bootstrap consensus tree...
+Reading input file work/s0_names/bam.splits.nex...
+50 taxa and 310 splits.
+Consensus tree written to work/s0_names/bam.contree
+Reading input trees file work/s0_names/bam.contree
+Log-likelihood of consensus tree: -9871.053
+
+Analysis results written to: 
+  IQ-TREE report:                work/s0_names/bam.iqtree
+  Maximum-likelihood tree:       work/s0_names/bam.treefile
+  Likelihood distances:          work/s0_names/bam.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          work/s0_names/bam.splits.nex
+  Consensus tree:                work/s0_names/bam.contree
+  Screen log file:               work/s0_names/bam.log
+
+Date and Time: Mon Dec 14 17:38:05 2026

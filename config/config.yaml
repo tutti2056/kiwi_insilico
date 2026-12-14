@@ -2,20 +2,20 @@
 threads: 8
 
 paths:
-  refs: refs            # 参照ゲノム・タンパク質の置き場
-  work: work            # 中間ファイル
-  results: results      # 結果
+  refs: refs # 参照ゲノム・タンパク質の置き場
+  work: work # 中間ファイル
+  results: results # 結果
 
 # 参照配列。Ensembl Plants の FTP から取ります。
 # "current" は最新リリースを指すリンクです。ファイル名にリリース番号が入るものは
 # スクリプトがフォルダの中身を見て自動で選びます。
 references:
-  red5:   # A. chinensis Red5（遺伝子IDが Acc00001 形式。多くの論文がこのIDを使用）
+  red5: # A. chinensis Red5（遺伝子IDが Acc00001 形式。多くの論文がこのIDを使用）
     base: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current
     species: actinidia_chinensis
     prefix: Actinidia_chinensis.Red5_PS1_1.69.0
     files: [pep, cdna, dna, gff3]
-  tair:   # シロイヌナズナ（BAM1〜9の基準）
+  tair: # シロイヌナズナ（BAM1〜9の基準）
     base: https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/current
     species: arabidopsis_thaliana
     prefix: Arabidopsis_thaliana.TAIR10
@@ -39,4 +39,4 @@ download_method: prefetch
 keep_sra: false
 
 # NCBI E-utilities（GenBank番号の配列取得に使用）。メールアドレスを書いてください。
-ncbi_email: your.name@example.ac.jp
+ncbi_email: tsuchi.akira.s3@dc.tohoku.ac.jp
