@@ -1,0 +1,13 @@
+{
+  "salmon_version": "2.13.0",
+  "index": "work/salmon_index_acc",
+  "libType": "A",
+  "output": "work/quant/P6temp/SRR8437988",
+  "mates1": [],
+  "mates2": [],
+  "unmatedReads": [
+    "work/fastp/P6temp/SRR8437988.fq.gz"
+  ],
+  "threads": 4,
+  "sketch": false
+}

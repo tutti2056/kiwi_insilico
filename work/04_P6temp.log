@@ -1,0 +1,161 @@
+tx2gene:    33115 転写産物 →    33044 遺伝子（例: Acc33586.1 Acc33586）
+[2m2026-12-16T01:34:56.807162Z[0m [32m INFO[0m [2msalmon_index[0m[2m:[0m replaced 172025 non-ACGT base(s) with random bases
+[2m2026-12-16T01:34:56.807266Z[0m [32m INFO[0m [2msalmon_index[0m[2m:[0m clipped poly-A tails from 6 transcripts
+[2m2026-12-16T01:34:56.807269Z[0m [32m INFO[0m [2msalmon_index[0m[2m:[0m removed 4 transcripts that were exact sequence duplicates (use --keepDuplicates to retain them)
+[2m2026-12-16T01:34:56.807421Z[0m [32m INFO[0m [2msalmon_index[0m[2m:[0m building compacted dBG (k=31, threads=4)
+[2m2026-12-16T01:34:56.807655Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m RSS at start: current=140 MB, peak=140 MB
+[2m2026-12-16T01:34:56.807675Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m Phase 1: Counting minimizer frequencies...
+[2m2026-12-16T01:34:56.807689Z[0m [32m INFO[0m [2mcf1_rs::minimizer[0m[2m:[0m Counting minimizer frequencies with m=15, w=17, k=31
+[2m2026-12-16T01:34:56.902079Z[0m [32m INFO[0m [2mcf1_rs::minimizer[0m[2m:[0m Histogram: 8097858 total minimizer occurrences across 65536 non-empty buckets
+[2m2026-12-16T01:34:56.902195Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m RSS after P1: current=186 MB, peak=186 MB
+[2m2026-12-16T01:34:56.902202Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m Phase 2: Partitioning minimizers and routing super k-mers...
+[2m2026-12-16T01:34:56.902239Z[0m [32m INFO[0m [2mcf1_rs::minimizer[0m[2m:[0m Partitioned into 128 bins (target 63264/bin)
+[2m2026-12-16T01:34:56.902360Z[0m [32m INFO[0m [2mcf1_rs::superkmer[0m[2m:[0m Routing super k-mers to 128 bins with m=15, w=17
+[2m2026-12-16T01:34:57.199331Z[0m [32m INFO[0m [2mcf1_rs::superkmer[0m[2m:[0m Finished routing super k-mers to bin files
+[2m2026-12-16T01:34:57.199395Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m RSS after P2: current=267 MB, peak=267 MB
+[2m2026-12-16T01:34:57.199399Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m Phase 3: Building global MPHF...
+[2m2026-12-16T01:34:57.199421Z[0m [32m INFO[0m [2mcf1_rs::mphf[0m[2m:[0m Reading canonical k-mers from 128 bins
+[2m2026-12-16T01:34:57.199426Z[0m [32m INFO[0m [2mcf1_rs::mphf[0m[2m:[0m P3a: RSS before dedup: current=267 MB, peak=267 MB
+[2m2026-12-16T01:34:57.571971Z[0m [32m INFO[0m [2mcf1_rs::mphf[0m[2m:[0m Total 68002002 distinct canonical k-mers across 128 bins (per-bin: min=294889, max=542813, avg=531265)
+[2m2026-12-16T01:34:57.572010Z[0m [32m INFO[0m [2mcf1_rs::mphf[0m[2m:[0m P3a: RSS after dedup: current=788 MB, peak=788 MB
+[2m2026-12-16T01:34:57.572015Z[0m [32m INFO[0m [2mcf1_rs::mphf[0m[2m:[0m Building global MPHF for 68002002 distinct canonical k-mers (in-memory, threads=4)
+[2m2026-12-16T01:34:58.309778Z[0m [32m INFO[0m [2mcf1_rs::mphf[0m[2m:[0m MPHF construction complete
+[2m2026-12-16T01:34:58.317840Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m RSS after P3 MPHF: current=793 MB, peak=1312 MB
+[2m2026-12-16T01:34:58.327799Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m RSS after P3 StateVector: current=793 MB, peak=1312 MB
+[2m2026-12-16T01:34:58.335703Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m Phase 4: Classifying k-mer vertices...
+[2m2026-12-16T01:34:58.335717Z[0m [32m INFO[0m [2mcf1_rs::classify[0m[2m:[0m Phase 4: Classifying k-mer vertices
+[2m2026-12-16T01:34:58.972805Z[0m [32m INFO[0m [2mcf1_rs::classify[0m[2m:[0m Classification complete
+[2m2026-12-16T01:34:58.972847Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m RSS after P4: current=793 MB, peak=1312 MB
+[2m2026-12-16T01:34:58.972853Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m Phase 5: Extracting unitigs and writing output...
+[2m2026-12-16T01:34:58.972856Z[0m [32m INFO[0m [2mcf1_rs::output[0m[2m:[0m Phase 5: Extracting unitigs and writing output
+[2m2026-12-16T01:34:59.520396Z[0m [32m INFO[0m [2mcf1_rs::output[0m[2m:[0m Extracted 540194 unitigs, 68002002 vertices, avg length 155
+[2m2026-12-16T01:34:59.520643Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m RSS after P5: current=794 MB, peak=1312 MB
+[2m2026-12-16T01:34:59.520878Z[0m [32m INFO[0m [2mcf1_rs::output[0m[2m:[0m Wrote JSON output to work/salmon_index_acc/cdbg.json
+[2m2026-12-16T01:34:59.520884Z[0m [32m INFO[0m [2mcf1_rs::pipeline[0m[2m:[0m Pipeline complete.
+[2m2026-12-16T01:34:59.520936Z[0m [32m INFO[0m [2msalmon_index[0m[2m:[0m cDBG: 540194 unitigs, 68002002 distinct k-mers
+[2m2026-12-16T01:34:59.521067Z[0m [32m INFO[0m [2msalmon_index[0m[2m:[0m building piscem index (m=19)
+[2m2026-12-16T01:34:59.521107Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m Parsing segment file: work/salmon_index_acc/cdbg.cf_seg
+[2m2026-12-16T01:34:59.633849Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m   540194 segments
+[2m2026-12-16T01:34:59.633959Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m Parsing tilings in work/salmon_index_acc/cdbg.cf_seq
+[2m2026-12-16T01:34:59.654065Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m   33111 references, max_ref_len=34631
+[2m2026-12-16T01:34:59.658769Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m Building SSHash dictionary (k=31, m=19)
+[2m2026-12-16T01:34:59.658845Z[0m [32m INFO[0m [2mpiscem_rs::index::mem_budget[0m[2m:[0m sshash minimizer-sort RAM budget: 32 GiB (auto-detected; 64 GiB usable)
+[2m2026-12-16T01:34:59.659022Z[0m [32m INFO[0m [2msshash_lib::builder::config[0m[2m:[0m Build Configuration:
+[2m2026-12-16T01:34:59.659056Z[0m [32m INFO[0m [2msshash_lib::builder::config[0m[2m:[0m   k = 31
+[2m2026-12-16T01:34:59.659060Z[0m [32m INFO[0m [2msshash_lib::builder::config[0m[2m:[0m   m = 19
+[2m2026-12-16T01:34:59.659062Z[0m [32m INFO[0m [2msshash_lib::builder::config[0m[2m:[0m   num_threads = 4
+[2m2026-12-16T01:34:59.659065Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Building SSHash Dictionary
+[2m2026-12-16T01:34:59.659068Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Step 1: Encoding sequences...
+[2m2026-12-16T01:34:59.698900Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m   Encoded 540194 sequences
+[2m2026-12-16T01:34:59.698944Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m   Total bases: 84207822
+[2m2026-12-16T01:34:59.698966Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Step 2: Extracting and coalescing minimizer tuples (in-memory)...
+[2m2026-12-16T01:35:00.215439Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m   Extracted and coalesced 10200938 tuples
+[2m2026-12-16T01:35:00.215464Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Step 3: Classifying buckets (in-place)...
+[2m2026-12-16T01:35:00.255888Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m Bucket Statistics:
+[2m2026-12-16T01:35:00.255920Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Total buckets: 9350409
+[2m2026-12-16T01:35:00.255924Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Total k-mers: 68002002
+[2m2026-12-16T01:35:00.255926Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Total positions: 10200938
+[2m2026-12-16T01:35:00.255933Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Singleton buckets: 8870130 (94.86%)
+[2m2026-12-16T01:35:00.255940Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Light buckets (2-64): 480184 (5.14%)
+[2m2026-12-16T01:35:00.255942Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Heavy buckets (>64): 95 (0.00%)
+[2m2026-12-16T01:35:00.255945Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Max bucket size: 2194
+[2m2026-12-16T01:35:00.255947Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Positions in light buckets: 1308204 (12.82%)
+[2m2026-12-16T01:35:00.255949Z[0m [32m INFO[0m [2msshash_lib::builder::buckets[0m[2m:[0m   Positions in heavy buckets: 22604 (0.22%)
+[2m2026-12-16T01:35:00.255961Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Step 4: Building minimizers control map...
+[2m2026-12-16T01:35:00.255964Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Building PHastR MPHF for 9350409 minimizers (Streaming(Auto { min_keys: 16777216 }))
+[2m2026-12-16T01:35:00.451368Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m   Built MPHF for 9350409 minimizers
+[2m2026-12-16T01:35:00.451409Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Step 5: Building sparse and skew index...
+[2m2026-12-16T01:35:00.498687Z[0m [32m INFO[0m [2msshash_lib::sparse_and_skew_index[0m[2m:[0m   Pass 1 (EF build): 0.05s — 9350409 buckets, 10200938 total super-kmers, max_bucket_size=2194
+[2m2026-12-16T01:35:00.601169Z[0m [32m INFO[0m [2msshash_lib::sparse_and_skew_index[0m[2m:[0m   Pass 2 (fill offsets): 0.10s — 95 heavy buckets collected
+[2m2026-12-16T01:35:00.601229Z[0m [32m INFO[0m [2msshash_lib::sparse_and_skew_index[0m[2m:[0m     SkewIndex: max_bucket_size=2194, num_partitions=6
+[2m2026-12-16T01:35:00.608329Z[0m [32m INFO[0m [2msshash_lib::sparse_and_skew_index[0m[2m:[0m   Pass 3 (skew index): 0.01s
+[2m2026-12-16T01:35:00.608353Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m   Index built successfully
+[2m2026-12-16T01:35:00.608357Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Dictionary Build Complete
+[2m2026-12-16T01:35:00.608390Z[0m [32m INFO[0m [2msshash_lib::builder::dictionary_builder[0m[2m:[0m Total memory: 57.81 MB
+[2m2026-12-16T01:35:00.608415Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m   Dictionary built: 540194 strings
+[2m2026-12-16T01:35:00.608422Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m Filling contig entries
+[2m2026-12-16T01:35:00.613949Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m   ContigTable: 540194 contigs, 808738 entries
+[2m2026-12-16T01:35:00.613960Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m Building equivalence class table
+[2m2026-12-16T01:35:00.632345Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m   EqClassMap: 540194 tiles, 110193 ECs, 221480 label entries
+[2m2026-12-16T01:35:00.632815Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Saving SSHash dictionary to work/salmon_index_acc/index.ssi
+[2m2026-12-16T01:35:00.649675Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Saving contig table to work/salmon_index_acc/index.ctab
+[2m2026-12-16T01:35:00.650186Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Saving reference info to work/salmon_index_acc/index.refinfo
+[2m2026-12-16T01:35:00.650766Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Saving equivalence class table to work/salmon_index_acc/index.ectab
+[2m2026-12-16T01:35:00.651904Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Index saved to work/salmon_index_acc/index
+[2m2026-12-16T01:35:00.651997Z[0m [32m INFO[0m [2mpiscem_rs::index::build[0m[2m:[0m Index built and saved to work/salmon_index_acc/index
+[2m2026-12-16T01:35:00.652292Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Loading SSHash dictionary from work/salmon_index_acc/index.ssi
+[2m2026-12-16T01:35:00.663141Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m   k=31, 540194 strings
+[2m2026-12-16T01:35:00.663154Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Loading contig table from work/salmon_index_acc/index.ctab
+[2m2026-12-16T01:35:00.663906Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m   540194 contigs, 808738 entries, entry_width=33 bits
+[2m2026-12-16T01:35:00.663920Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Loading reference info from work/salmon_index_acc/index.refinfo
+[2m2026-12-16T01:35:00.664896Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m   33111 references, max_ref_len=34631
+[2m2026-12-16T01:35:00.664913Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m Loading equivalence class table from work/salmon_index_acc/index.ectab
+[2m2026-12-16T01:35:00.665371Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m   540194 tiles, 110193 ECs, 221480 label entries
+[2m2026-12-16T01:35:00.665381Z[0m [32m INFO[0m [2mpiscem_rs::index::reference_index[0m[2m:[0m   ref_shift=17, pos_mask=0xffff
+[2m2026-12-16T01:35:00.669521Z[0m [32m INFO[0m [2msalmon_index[0m[2m:[0m index built: 33111 references
+indexed 33111 references (k=31, m=19)
+[2m2026-12-16T01:35:37.556954Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:36:12.050557Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4783); see lib_format_counts.json for details
+[2m2026-12-16T01:36:15.264764Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4783); see lib_format_counts.json for details
+SRR8437985: マッピング率 85.06758628347376%
+[2m2026-12-16T01:36:55.282291Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:37:37.240573Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4854); see lib_format_counts.json for details
+[2m2026-12-16T01:37:40.770694Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4854); see lib_format_counts.json for details
+SRR8437986: マッピング率 86.22951196879079%
+[2m2026-12-16T01:38:16.650534Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:38:55.269516Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4841); see lib_format_counts.json for details
+[2m2026-12-16T01:38:58.458832Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4841); see lib_format_counts.json for details
+SRR8437987: マッピング率 84.89315828197758%
+[2m2026-12-16T01:39:41.141380Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:40:32.693958Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4849); see lib_format_counts.json for details
+[2m2026-12-16T01:40:36.662785Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4849); see lib_format_counts.json for details
+SRR8437988: マッピング率 84.40630212267156%
+[2m2026-12-16T01:41:13.586217Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:41:52.173151Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4859); see lib_format_counts.json for details
+[2m2026-12-16T01:41:55.493388Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4859); see lib_format_counts.json for details
+SRR8437989: マッピング率 86.8190127861825%
+[2m2026-12-16T01:42:38.131980Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:43:23.118680Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4815); see lib_format_counts.json for details
+[2m2026-12-16T01:43:26.970698Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4815); see lib_format_counts.json for details
+SRR8437990: マッピング率 85.8234428736091%
+[2m2026-12-16T01:44:10.011654Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:44:55.264532Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4864); see lib_format_counts.json for details
+[2m2026-12-16T01:44:59.141284Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4864); see lib_format_counts.json for details
+SRR8437991: マッピング率 86.36755576317782%
+[2m2026-12-16T01:45:37.031873Z[0m [33m WARN[0m [2msalmon[0m[2m:[0m --validateMappings has no effect (deprecated in salmon too): selective alignment is the default mapping mode; pass --sketch for pseudoalignment.
+[2m2026-12-16T01:46:18.957009Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4825); see lib_format_counts.json for details
+[2m2026-12-16T01:46:22.097557Z[0m [33m WARN[0m [2msalmon_core::libtype[0m[2m:[0m detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4825); see lib_format_counts.json for details
+SRR8437992: マッピング率 85.63121108948002%
+Traceback (most recent call last):
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/bin/multiqc", line 10, in <module>
+    sys.exit(run_multiqc())
+             ^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/multiqc/__main__.py", line 21, in run_multiqc
+    multiqc.run_cli(prog_name="multiqc")
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/click/core.py", line 1653, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/rich_click/rich_command.py", line 215, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/click/core.py", line 1414, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/click/core.py", line 911, in invoke
+    return callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/multiqc/multiqc.py", line 545, in run_cli
+    result = run(*analysis_dir, clean_up=clean_up, cfg=cfg, interactive=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/multiqc/multiqc.py", line 633, in run
+    html_content = write_results(return_html=return_html)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/multiqc/core/write_results.py", line 103, in write_results
+    paths: OutputPaths = _create_or_override_dirs(output_file_names)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/site-packages/multiqc/core/write_results.py", line 285, in _create_or_override_dirs
+    paths.report_path.parent.mkdir(exist_ok=True)
+  File "/Users/tsuchiakira/miniforge3/envs/kiwi/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/tsuchiakira/Desktop/kiwi_insilico-1/work/multiqc/P6temp'
+完了: work/quant/P6temp/（品質の要約は work/multiqc/P6temp/multiqc_report.html）

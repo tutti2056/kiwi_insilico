@@ -1,0 +1,14 @@
+reading in files with read.delim (install 'readr' package for speed up)
+1 2 3 4 5 6 7 8 9 10 11 12 
+transcripts missing from tx2gene: 85
+summarizing abundance
+summarizing counts
+summarizing length
+using counts and average transcript lengths from tximport
+using ntop=500 top features by variance
+13 件の警告がありました (警告を見るには warnings() を使って下さい)
+P21 ethylene: padj<0.05 & |log2FC|>1 = 上がる 3398 / 下がる 3736
+P21 lowtemp: padj<0.05 & |log2FC|>1 = 上がる 2709 / 下がる 2664
+P21 lowtemp_vs_D0: padj<0.05 & |log2FC|>1 = 上がる 3171 / 下がる 3698
+P21 roomtemp_vs_D0: padj<0.05 & |log2FC|>1 = 上がる 755 / 下がる 1564
+完了: results/rnaseq/P21

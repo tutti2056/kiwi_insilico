@@ -1,0 +1,19 @@
+{
+  "k": 31,
+  "m": 19,
+  "canonical": true,
+  "has_ec_table": true,
+  "num_refs": 33111,
+  "first_decoy_index": null,
+  "num_decoys": 0,
+  "index_version": 3,
+  "sshash_format_version": 6,
+  "keep_duplicates": false,
+  "salmon_version": "2.13.0",
+  "seq_hash": "11151d62988fbf6992c66cc93530ac2c81312290920deab5e65bedf432a52c6c",
+  "name_hash": "0f75ffc7a1c76d97ef71dbcb9024f6ac3a180f60820d996cd45738faa03602cc",
+  "seq_hash512": "2b941e43e4cb6cd01198b347c1b0d71ffc96bc1db4db237eb7145ed7777d6b4ff9e9f4d42462ae4f9116e7a04018012aa5609bd2c67e2589a21ea5931a2fcf72",
+  "name_hash512": "4ebc733868a27595b24fe5aa6fd27e571564116dfb5d37aebbfa322881ebd8554eb96e218ac7be52f981728cd48b90d87e0b97c6765ae7c54470a3ec7a111c21",
+  "decoy_seq_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "decoy_name_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

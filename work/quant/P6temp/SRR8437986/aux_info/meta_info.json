@@ -1,0 +1,79 @@
+{
+  "salmon_version": "2.13.0",
+  "samp_type": "none",
+  "opt_type": "vb",
+  "quant_errors": [],
+  "num_libraries": 1,
+  "library_types": [
+    "U"
+  ],
+  "frag_dist_length": 1001,
+  "frag_length_mean": 249.9999999999999,
+  "frag_length_sd": 25.00166661148391,
+  "frag_length_source": "prior",
+  "seq_bias_correct": true,
+  "gc_bias_correct": false,
+  "pos_bias_correct": false,
+  "num_bias_bins": 0,
+  "seq_bias_context_length": 9,
+  "mapping_type": "mapping",
+  "keep_duplicates": false,
+  "index_seq_hash": "11151d62988fbf6992c66cc93530ac2c81312290920deab5e65bedf432a52c6c",
+  "index_name_hash": "0f75ffc7a1c76d97ef71dbcb9024f6ac3a180f60820d996cd45738faa03602cc",
+  "index_seq_hash512": "2b941e43e4cb6cd01198b347c1b0d71ffc96bc1db4db237eb7145ed7777d6b4ff9e9f4d42462ae4f9116e7a04018012aa5609bd2c67e2589a21ea5931a2fcf72",
+  "index_name_hash512": "4ebc733868a27595b24fe5aa6fd27e571564116dfb5d37aebbfa322881ebd8554eb96e218ac7be52f981728cd48b90d87e0b97c6765ae7c54470a3ec7a111c21",
+  "index_decoy_seq_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "index_decoy_name_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "num_valid_targets": 33111,
+  "num_decoy_targets": 0,
+  "num_eq_classes": 51881,
+  "serialized_eq_classes": false,
+  "eq_class_properties": [
+    "range_factorized",
+    "gzipped"
+  ],
+  "length_classes": [
+    1045,
+    1492,
+    2029,
+    3022,
+    34631
+  ],
+  "num_processed": 41200152,
+  "num_mapped": 35526690,
+  "num_dovetail_fragments": 0,
+  "num_fragments_filtered_vm": 2200584,
+  "num_alignments_below_threshold_for_mapped_fragments_vm": 6680495,
+  "percent_mapped": 86.22951196879079,
+  "num_decoy_fragments": 0,
+  "inference_truncated_mass": 0.0,
+  "num_bootstraps": 0,
+  "num_orphan": 0,
+  "range_factorization_bins": 4,
+  "meta_info_complete": true,
+  "num_em_iterations": 6969,
+  "em_converged": true,
+  "em_components": {
+    "stop_rule": "projected",
+    "num_components": 19384,
+    "num_unconverged": 0,
+    "num_at_max_iter": 0,
+    "fraction_reads_at_max_iter": -0.0,
+    "median_iterations": 50,
+    "stopped_at_min_iter": false
+  },
+  "detected_library_type": "U",
+  "inference_path": "deterministic",
+  "total_time_seconds": 45.483760709,
+  "peak_rss_kb": 0,
+  "diagnostics": [
+    {
+      "code": "strand_bias_unstranded",
+      "severity": "warning",
+      "message": "detected a *potential* strand bias > 1% in an unstranded protocol (strand_mapping_bias = 0.4854); see lib_format_counts.json for details"
+    }
+  ],
+  "call": "quant",
+  "start_time": "Wed Dec 16 10:36:55 2026",
+  "end_time": "Wed Dec 16 10:37:40 2026"
+}
