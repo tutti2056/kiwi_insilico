@@ -1,0 +1,13 @@
+run	layout_in_samplesheet	has_cmd_info	quantified_as	files	lib_format	salmon_version	index	percent_mapped	num_processed	ok	note
+DRR124394	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	48.96755112323686	9454996	yes	
+DRR124395	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	71.5245332220178	7761720	yes	
+DRR124396	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	62.63154604933469	7423256	yes	
+DRR124397	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	71.90938430127864	10043646	yes	
+DRR124398	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	78.86294501400717	8083004	yes	
+DRR124399	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	77.3900817699703	7766910	yes	
+DRR124400	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	65.5998512924555	7606877	yes	
+DRR124401	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	75.15275227740477	7601196	yes	
+DRR124402	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	72.18482196714305	8446615	yes	
+DRR124403	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	66.67702527744444	7394814	yes	
+DRR124404	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	67.98484610214474	7427264	yes	
+DRR124405	PAIRED	True	PAIRED	clean_1.fq.gz;clean_2.fq.gz	IU	2.12.0	refs/red5/salmon_index	50.169009515270744	7564367	yes	
