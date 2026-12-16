@@ -1,0 +1,9 @@
+dataset	contrast	cultivar	axis	n_genes	has_padj	source
+P20_JT	CT_vs_RT	Jintang3	lowtemp	22290	True	expression_table
+P20_JT	CT_vs_Harvest	Jintang3	lowtemp_vs_D0	22646	True	expression_table
+P20_JT	RT_vs_Harvest	Jintang3	roomtemp	22433	True	expression_table
+P20_JT	ETH_vs_Harvest	Jintang3	ethylene	22540	True	expression_table
+P20_HY	CT_vs_RT	Hongyang	lowtemp	22015	True	expression_table
+P20_HY	CT_vs_Harvest	Hongyang	lowtemp_vs_D0	22624	True	expression_table
+P20_HY	RT_vs_Harvest	Hongyang	roomtemp	22287	True	expression_table
+P20_HY	ETH_vs_Harvest	Hongyang	ethylene	22938	True	expression_table

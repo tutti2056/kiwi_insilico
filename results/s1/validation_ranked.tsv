@@ -1,0 +1,21 @@
+dataset	contrast	axis	temp	signature	matched_axis	n_genes_found	AUC	p_greater	padj_BH
+P4	ethylene_d0	ethylene		ETH	True	2934	0.711	0.0	0.0
+P4	ethylene_d0	ethylene		LT	False	1878	0.5074	0.1412	0.1661
+P4	ethylene_d3	ethylene		ETH	True	2934	0.7406	0.0	0.0
+P4	ethylene_d3	ethylene		LT	False	1878	0.6004	0.0	0.0
+P4	ethylene_d5	ethylene		ETH	True	2934	0.5398	0.0	0.0
+P4	ethylene_d5	ethylene		LT	False	1878	0.507	0.1567	0.1741
+P4	ethylene_d7	ethylene		ETH	True	2934	0.4643	1.0	1.0
+P4	ethylene_d7	ethylene		LT	False	1878	0.4738	0.9999	1.0
+P9	ethylene_1d	ethylene		ETH	True	2889	0.7651	0.0	0.0
+P9	ethylene_1d	ethylene		LT	False	1844	0.6213	0.0	0.0
+P9	ethylene_4d	ethylene		ETH	True	2889	0.7963	0.0	0.0
+P9	ethylene_4d	ethylene		LT	False	1844	0.6229	0.0	0.0
+P20_JT	CT_vs_RT	lowtemp		ETH	False	2673	0.6273	0.0	0.0
+P20_JT	CT_vs_RT	lowtemp		LT	True	1863	0.8706	0.0	0.0
+P20_JT	ETH_vs_Harvest	ethylene		ETH	True	2819	0.7902	0.0	0.0
+P20_JT	ETH_vs_Harvest	ethylene		LT	False	1779	0.6679	0.0	0.0
+P20_HY	CT_vs_RT	lowtemp		ETH	False	2666	0.5471	0.0	0.0
+P20_HY	CT_vs_RT	lowtemp		LT	True	1820	0.8082	0.0	0.0
+P20_HY	ETH_vs_Harvest	ethylene		ETH	True	2826	0.8077	0.0	0.0
+P20_HY	ETH_vs_Harvest	ethylene		LT	False	1786	0.608	0.0	0.0

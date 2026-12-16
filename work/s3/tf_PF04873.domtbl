@@ -1,0 +1,30 @@
+#                                                                            --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
+# target name        accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
+#------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
+Acc26184             -            622 EIN3_DNA-bd          PF04873.21   126   1.7e-72  242.1   4.7   1   2      0.94   3.9e+03   -1.4   0.0     7    56    90   140    83   153 0.70 -
+Acc26184             -            622 EIN3_DNA-bd          PF04873.21   126   1.7e-72  242.1   4.7   2   2   1.3e-75   5.2e-72  240.5   4.1     4   126   173   295   171   295 0.99 -
+Acc15132             -            618 EIN3_DNA-bd          PF04873.21   126   1.8e-72  242.0   4.7   1   2      0.93   3.8e+03   -1.4   0.0     7    56    90   140    83   153 0.70 -
+Acc15132             -            618 EIN3_DNA-bd          PF04873.21   126   1.8e-72  242.0   4.7   2   2   1.2e-75   5.1e-72  240.6   4.1     4   126   173   295   171   295 0.99 -
+Acc26185             -            620 EIN3_DNA-bd          PF04873.21   126   2.5e-72  241.6   4.7   1   2      0.91   3.8e+03   -1.4   0.0     7    56    90   140    82   153 0.70 -
+Acc26185             -            620 EIN3_DNA-bd          PF04873.21   126   2.5e-72  241.6   4.7   2   2   1.9e-75     8e-72  239.9   4.2     4   126   173   295   171   295 0.99 -
+Acc15131             -            626 EIN3_DNA-bd          PF04873.21   126   3.5e-71  237.9   4.5   1   2      0.85   3.5e+03   -1.3   0.0     7    56    94   144    87   157 0.70 -
+Acc15131             -            626 EIN3_DNA-bd          PF04873.21   126   3.5e-71  237.9   4.5   2   2   2.9e-74   1.2e-70  236.2   4.0     4   126   177   299   175   299 0.99 -
+Acc26146             -            630 EIN3_DNA-bd          PF04873.21   126   2.1e-68  228.9   4.5   1   2      0.94   3.9e+03   -1.4   0.0     7    58    84   136    78   148 0.67 -
+Acc26146             -            630 EIN3_DNA-bd          PF04873.21   126   2.1e-68  228.9   4.5   2   2   3.2e-71   1.3e-67  226.3   4.8     3   126   165   287   163   287 0.98 -
+Acc32482             -            642 EIN3_DNA-bd          PF04873.21   126   2.5e-68  228.6   4.1   1   2      0.89   3.7e+03   -1.3   0.0     7    60    82   136    76   148 0.68 -
+Acc32482             -            642 EIN3_DNA-bd          PF04873.21   126   2.5e-68  228.6   4.1   2   2   3.3e-71   1.3e-67  226.3   4.3     3   126   163   285   161   285 0.98 -
+Acc15095             -            637 EIN3_DNA-bd          PF04873.21   126   4.9e-67  224.5   5.1   1   2       1.2   4.8e+03   -1.7   0.0     8    56    85   134    63   146 0.64 -
+Acc15095             -            637 EIN3_DNA-bd          PF04873.21   126   4.9e-67  224.5   5.1   2   2   3.7e-70   1.5e-66  222.9   4.6     3   126   166   288   164   288 0.98 -
+Acc10559             -            491 EIN3_DNA-bd          PF04873.21   126   9.5e-65  217.1   2.2   1   3         2   8.2e+03   -2.4   0.1    94   115    24    45    22    56 0.75 -
+Acc10559             -            491 EIN3_DNA-bd          PF04873.21   126   9.5e-65  217.1   2.2   2   3      0.64   2.6e+03   -0.8   0.0     7    56    62   112    56   122 0.67 -
+Acc10559             -            491 EIN3_DNA-bd          PF04873.21   126   9.5e-65  217.1   2.2   3   3   2.3e-68   9.5e-65  217.1   2.2     3   125   139   261   137   262 0.98 -
+#
+# Program:         hmmsearch
+# Version:         3.4 (Aug 2023)
+# Pipeline mode:   SEARCH
+# Query file:      /Users/tsuchiakira/Desktop/kiwi_insilico-1/refs/pfam/PF04873.hmm
+# Target file:     /Users/tsuchiakira/Desktop/kiwi_insilico-1/work/s0_names/red5_longest.faa
+# Option settings: hmmsearch --domtblout /Users/tsuchiakira/Desktop/kiwi_insilico-1/work/s3/tf_PF04873.domtbl -E 1e-3 --cpu 8 /Users/tsuchiakira/Desktop/kiwi_insilico-1/refs/pfam/PF04873.hmm /Users/tsuchiakira/Desktop/kiwi_insilico-1/work/s0_names/red5_longest.faa 
+# Current dir:     /Users/tsuchiakira/Desktop/kiwi_insilico-1
+# Date:            Wed Dec 16 13:14:42 2026
+# [ok]

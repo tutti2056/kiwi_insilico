@@ -1,0 +1,7 @@
+dataset	n_samples	n_sugar	n_cellwall	r_programs	discriminating
+P21	12	3	11	0.888	False
+P6temp	8	3	11	0.667	True
+P4	36	3	9	0.479	True
+P20_JT	12	3	11	0.986	False
+P20_HY	12	3	11	0.888	False
+P16	78	3	10	0.464	True

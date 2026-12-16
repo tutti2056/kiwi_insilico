@@ -1,0 +1,13 @@
+sample	group	temp	day	treat	ethylene	mcp	cultivar
+Harvest-1	Harvest	20	0	harvest	none	none	Jintang3
+Harvest-2	Harvest	20	0	harvest	none	none	Jintang3
+Harvest-3	Harvest	20	0	harvest	none	none	Jintang3
+ETH-1	ETH	20	2	ethylene	ethylene	none	Jintang3
+ETH-2	ETH	20	2	ethylene	ethylene	none	Jintang3
+ETH-3	ETH	20	2	ethylene	ethylene	none	Jintang3
+CT-1	CT	5	8	cool	none	True	Jintang3
+CT-2	CT	5	8	cool	none	True	Jintang3
+CT-3	CT	5	8	cool	none	True	Jintang3
+RT-1	RT	20	8	room	none	True	Jintang3
+RT-2	RT	20	8	room	none	True	Jintang3
+RT-3	RT	20	8	room	none	True	Jintang3

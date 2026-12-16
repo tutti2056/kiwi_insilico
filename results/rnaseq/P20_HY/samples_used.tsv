@@ -1,0 +1,13 @@
+sample	group	temp	day	treat	ethylene	mcp	cultivar
+Harvest-1	Harvest	20	0	harvest	none	none	Hongyang
+Harvest-2	Harvest	20	0	harvest	none	none	Hongyang
+Harvest-3	Harvest	20	0	harvest	none	none	Hongyang
+ETH-1	ETH	20	2	ethylene	ethylene	none	Hongyang
+ETH-2	ETH	20	2	ethylene	ethylene	none	Hongyang
+ETH-3	ETH	20	2	ethylene	ethylene	none	Hongyang
+CT-1	CT	10	15	cool	none	True	Hongyang
+CT-2	CT	10	15	cool	none	True	Hongyang
+CT-3	CT	10	15	cool	none	True	Hongyang
+RT-1	RT	20	15	room	none	True	Hongyang
+RT-2	RT	20	15	room	none	True	Hongyang
+RT-3	RT	20	15	room	none	True	Hongyang

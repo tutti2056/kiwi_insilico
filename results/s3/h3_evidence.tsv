@@ -1,0 +1,2 @@
+positive_control_recovered	positive_control_pairs	discriminating_datasets	n_discriminating	n_tf_cellwall	n_tf_sugar	jaccard_tf_sets	cts1_with_cellwall	cellwall_specific_tfs
+True	Acc12510-Acc28117(r=0.863)	P6temp,P4,P16	3	72	0	0.0	False	Acc00082,Acc00510,Acc00700,Acc00767,Acc02067,Acc02240,Acc02858,Acc03430,Acc03470,Acc03481,Acc05140,Acc05146,Acc05283,Acc05514,Acc06038,Acc06142,Acc06350,Acc06893,Acc07253,Acc07275

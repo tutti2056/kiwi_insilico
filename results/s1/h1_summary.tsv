@@ -1,0 +1,6 @@
+padj	lfc	LT_P6_cool	LT_tables	ETH_by_dataset	jaccard	ETH_missing	LT_reproduced	ETH_reproduced	H1
+主	主	False	P20_HY=True;P20_JT=True	P20_HY=True;P20_JT=True;P4=True;P9=True	0.15		True	True	支持
+0.05	1.0	False	P20_HY=True;P20_JT=True	P20_HY=True;P20_JT=True;P4=True;P9=True	0.15		True	True	支持
+0.05	0.585	False	P20_HY=True;P20_JT=True	P20_HY=True;P20_JT=True;P4=True;P9=True	0.212		True	True	支持されない
+0.1	1.0	False	P20_HY=True;P20_JT=True	P20_HY=True;P20_JT=True;P4=True;P9=True	0.157		True	True	支持
+0.1	0.585	False	P20_HY=True;P20_JT=True	P20_HY=True;P20_JT=True;P4=True;P9=True	0.215		True	True	支持されない

@@ -1,0 +1,3 @@
+cultivar	dataset	contrast	signature	n_genes	induction	lo95	hi95
+Jintang3	P20_JT	CT_vs_RT	LT	1863	1.08	1.04	1.118
+Hongyang	P20_HY	CT_vs_RT	LT	1820	0.846	0.801	0.893
