@@ -1,0 +1,13 @@
+dataset	signature	item	n_groups	spearman
+P20_HY	ETH	soft	4	1.0
+P20_HY	ETH	SSC	4	0.8
+P20_HY	ETH	starch_loss	3	1.0
+P20_HY	LT	soft	4	-0.2
+P20_HY	LT	SSC	4	0.4
+P20_HY	LT	starch_loss	3	1.0
+P20_JT	ETH	soft	4	0.4
+P20_JT	ETH	SSC	4	0.8
+P20_JT	ETH	starch_loss	3	0.5
+P20_JT	LT	soft	4	0.4
+P20_JT	LT	SSC	4	0.8
+P20_JT	LT	starch_loss	3	1.0

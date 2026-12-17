@@ -1,0 +1,4 @@
+group	peak_temp_SSC	warm_rel_SSC	peak_temp_soft	warm_rel_soft	peak_temp_starch_loss	warm_rel_starch_loss	cultivar	LT_induction	LT_lo95	LT_hi95
+P20 Cuixiang	10.0	0.71	10.0	0.5	10.0	0.45	Cuixiang			
+P20 Hongyang	15.0	0.27	10.0	0.26	15.0	0.11	Hongyang	0.846	0.801	0.893
+P20 Jintang3	10.0	0.64	5.0	0.08	5.0	0.45	Jintang3	1.08	1.04	1.118

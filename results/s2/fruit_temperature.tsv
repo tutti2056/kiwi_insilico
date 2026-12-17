@@ -1,0 +1,10 @@
+group	item	mcp	n_temps	peak_temp	peak_t50_beyond_data	n_t50_beyond_data	max_rate	rate_warm_rel	temps
+P20 Cuixiang	SSC	True	5	10.0	False	0	0.1244	0.71	1,5,10,15,20
+P20 Cuixiang	soft	True	5	10.0	False	1	0.0999	0.5	1,5,10,15,20
+P20 Cuixiang	starch_loss	True	5	10.0	False	0	0.0984	0.45	1,5,10,15,20
+P20 Hongyang	SSC	True	5	15.0	False	0	0.253	0.27	1,5,10,15,20
+P20 Hongyang	soft	True	5	10.0	False	1	0.1503	0.26	1,5,10,15,20
+P20 Hongyang	starch_loss	True	5	15.0	False	0	0.3375	0.11	1,5,10,15,20
+P20 Jintang3	SSC	True	5	10.0	False	1	0.061	0.64	1,5,10,15,20
+P20 Jintang3	soft	True	5	5.0	False	2	0.042	0.08	1,5,10,15,20
+P20 Jintang3	starch_loss	True	5	5.0	False	0	0.1363	0.45	1,5,10,15,20
